@@ -1,0 +1,14 @@
+{
+  "initial_items_per_feed": 3,
+  "max_items_per_cycle": 20,
+  "feeds": [
+    {
+      "name": "BBC فارسی",
+      "url": "https://feeds.bbci.co.uk/persian/rss.xml"
+    },
+    {
+      "name": "رادیو فردا",
+      "url": "https://www.radiofarda.com/api/zrqiteuuir?format=xml"
+    }
+  ]
+}
