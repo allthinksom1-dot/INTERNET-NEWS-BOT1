@@ -3,12 +3,115 @@
   "max_items_per_cycle": 20,
   "feeds": [
     {
+      "name": "Zoomit",
+      "url": "https://www.zoomit.ir/feed/",
+      "priority": 100
+    },
+    {
+      "name": "Digiato",
+      "url": "https://digiato.com/feed",
+      "priority": 100
+    },
+    {
+      "name": "Peivast",
+      "url": "https://peivast.com/feed",
+      "priority": 100
+    },
+    {
+      "name": "CITNA",
+      "url": "https://www.citna.ir/rss",
+      "priority": 100
+    },
+    {
+      "name": "ISNA",
+      "url": "https://www.isna.ir/rss",
+      "priority": 90
+    },
+    {
+      "name": "IRNA",
+      "url": "https://www.irna.ir/rss",
+      "priority": 90
+    },
+    {
       "name": "BBC فارسی",
-      "url": "https://feeds.bbci.co.uk/persian/rss.xml"
+      "url": "https://feeds.bbci.co.uk/persian/rss.xml",
+      "priority": 100
     },
     {
       "name": "رادیو فردا",
-      "url": "https://www.radiofarda.com/api/zrqiteuuir?format=xml"
+      "url": "https://www.radiofarda.com/api/zrqiteuuir?format=xml",
+      "priority": 90
+    },
+    {
+      "name": "BBC Technology",
+      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "priority": 60
+    },
+    {
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/feed/",
+      "priority": 40
+    },
+    {
+      "name": "The Verge",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "priority": 40
+    },
+    {
+      "name": "Ars Technica",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "priority": 40
+    },
+    {
+      "name": "Wired",
+      "url": "https://www.wired.com/feed/rss",
+      "priority": 40
+    },
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/feed/",
+      "priority": 60
+    },
+    {
+      "name": "The Record",
+      "url": "https://therecord.media/feed",
+      "priority": 60
+    },
+    {
+      "name": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/feed/",
+      "priority": 60
+    },
+    {
+      "name": "SecurityWeek",
+      "url": "https://www.securityweek.com/feed/",
+      "priority": 60
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://feeds.feedburner.com/TheHackersNews",
+      "priority": 50
+    },
+    {
+      "name": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/rss/",
+      "priority": 50
+    },
+    {
+      "name": "CISA Cybersecurity Advisories",
+      "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+      "priority": 60,
+      "official": true
+    },
+    {
+      "name": "NetBlocks",
+      "url": "https://netblocks.org/feed",
+      "priority": 100
+    },
+    {
+      "name": "OONI",
+      "url": "https://ooni.org/index.xml",
+      "priority": 80
     }
   ]
 }
