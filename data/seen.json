@@ -29,7 +29,9 @@
       "b6b365c61dd13730ccf89f49739f44faff1aa9f0b6e161c0ec8a714d0f357bdc",
       "231fb63e8c2860169ea2d586a55b4a4c8c4b43869c25412e72cce810626b8333",
       "7fb17fddbcfb252f704197f814115def6d9cdfaaaa0898d7a35e7de4c05bd884",
-      "91684ca17964d4ad7761f7385aa56b06f1a77d0e0d7be24c5b5f3c319394a79b"
+      "91684ca17964d4ad7761f7385aa56b06f1a77d0e0d7be24c5b5f3c319394a79b",
+      "880a5d2934c95bb7844c4dd9a69637e9766a41dad8f3037fc6be437538f62275",
+      "eecbba22abda2c4d0d02a60b20d73b1bc6187eb7cbd7b48eeca047368bfc3a35"
     ],
     "https://www.radiofarda.com/api/zrqiteuuir?format=xml": [],
     "https://www.zoomit.ir/feed/": [
@@ -333,7 +335,11 @@
       "42a0deacfca4504a10e0c13da8b060523714eb01f784e00eac357194c5d77d84",
       "9e65eecd51a2b0404f6a8996cf31cdd27cdad4418a2d9017aac875aa794e13a5",
       "5dad0713f0635ed753275b8527290b4e1af3da34c6a04fd7de649912927efe4f",
-      "9c4c89f023f752acfabf68f96b78a1f673c26d40e059365fabfc70ab1545d24e"
+      "9c4c89f023f752acfabf68f96b78a1f673c26d40e059365fabfc70ab1545d24e",
+      "e5b4708c073ce7b031208b207fa76838368baf6ccab55f9e446f8d23d2977909",
+      "1ca0d3b9ba1bfd12443a08bbe16bc83dc5237b88a805f804c5cacde64dd8f6fc",
+      "0ba9b9c033b84678c7d20371d8c80abf6d023e9a618e61f30f4e8d328dd381bb",
+      "fb89c9085ffa9986de80b02c0b0369b8079be2a3a55408bc1ee601d53f622ac8"
     ],
     "https://digiato.com/feed": [
       "a28cf18c87f35a7db70e772a2c19dcf3c83d78c9d75d5125ef0166e465b11b85",
@@ -345,7 +351,8 @@
       "56b6d314a37a20c72199ff7ed9265eff0a1f863560645cdfd2b4200287680f4a",
       "fb492c9225acc58708f0de8fda969bd82d9293d9f42a34a5c5e61ccb334dd42c",
       "67852af73956d0380bdb9f5c609fb0c4803eafbfbb4607cc59e227afcd84e364",
-      "40c4170e2d9694932ab7e40312055442602a2eca6d824cee2b963ad6ebdd655c"
+      "40c4170e2d9694932ab7e40312055442602a2eca6d824cee2b963ad6ebdd655c",
+      "b006df9c2098e65ba79e84d659dfdd56be110e72f8fef2ce4bcbfe1ba8439164"
     ],
     "https://peivast.com/feed": [
       "c565b0d495931f034bd1162a36b0ae3f370595f10c1e98624527a1513a091f50",
@@ -369,7 +376,16 @@
       "c242d459028d4903c2bd3a5b50098304669c68a4317f62de3a7dbb2287db21eb",
       "1c2f9114ba3d5ea5516d4ed5fad3be96be1617d1390f5e5d1120ba8931f3ea5e",
       "ffc638c9d4631321476d34d64dbe4bc4aaf39add34c445b1487153bb74ded55a",
-      "9546f445f36018c7266169d81d19101ab4e6667f8d70c5eac17634aae3d143c0"
+      "9546f445f36018c7266169d81d19101ab4e6667f8d70c5eac17634aae3d143c0",
+      "bd5df8184e9b56a98f518e70c3e05790a9cdadc74ef7fe6f48b471b46a83692b",
+      "e2741b851bdf55d043833ee86323d6c21e90bf0a6f893810c5d00d7e7cd5896e",
+      "1ad66d78ef074b2ba1feb39bb54ca0ceec26e562256827328b9f6420943c0d33",
+      "0aee53840fea991193fa877f1b52887f805f52fed032c0a88c8949044323f953",
+      "f787d138fc0f04331ef6a3c218e49468148803fbc998daf8cd00e5751ae40f3b",
+      "14598258eb68819c075b0d5949ccbb03bd1663aaafe23559e913b141c1c3e4ea",
+      "52a9bcca01a053cc36df692bb573017fd9e0cc9d6b19a816c83bfc11c867ceca",
+      "31ac7d03e6466011dec5d1503ab183486d984d212f19cb1d7a39c39eb4b1a713",
+      "8b6dd4ac56aab28705f71e1598bececa8dce316ef852262c2b44bd2c90ba95a9"
     ],
     "https://www.isna.ir/rss": [
       "599a810b01ab219e507a926bff00534912c4c5e8c79ba2f7ec9efd6dd52fc941",
@@ -406,7 +422,14 @@
       "73fa0731767b46387bd23d666b05d33aa18f8983a04ecd457fc655a5ee29fcb2",
       "9a871e5d93d10e347f279ac7f4447638cca7862e8db96b1cf7ef5bb94946bfdc",
       "350c6565992ab2aec2954822a21b26dd460fb57c1de27cfb8770f4e9fa0ba0a0",
-      "f294f3782cd933cb1616681d22909204e4848577ecfedffa8c32386f247b6e1f"
+      "f294f3782cd933cb1616681d22909204e4848577ecfedffa8c32386f247b6e1f",
+      "66948e8f2e2d53d44e5d9bb41d18776b2f99b6021f7d7f05807a526d88879c3e",
+      "7cea979f84d7168a6ed67603c0dd57c6b6f061a79d633b6d0f98ffce554db236",
+      "c2aed7f5302a02cd9c4ea8715a95810a9a38f14d5a0a15f31b4cf4cc73dedc2a",
+      "a1836a92894e7d1d560038daf5015d024f155d0de31662ad5812be94c9d359ce",
+      "11562554b64686e8122642c8d0af70a0220d8a978b9c12ecc89b5e786e6c7ff9",
+      "ab9b87b3a2524cdf1466e380f4bdf27ad1e664aeb6e844710f5e8a9b08f61979",
+      "3bcbf0b5d55b99f054d9d68fe744994cc3e57494f3f6ec768453272bd3e5f9f2"
     ],
     "https://www.irna.ir/rss": [
       "26b7b2bd634b9a1a61da9c75c1117d14bed1f2c70d9af5e23d9f7ccdfd1b3c8f",
@@ -465,7 +488,15 @@
       "2d343d3b6dd68b0697440ed7ead549a26c3291ec5be42368430a26fa841c7e1a",
       "a59246c3dd56d6abcb69ecdea7a6aa763d339db07d45b9d24205b10214622ea7",
       "4490f78ee3624ced3259458d3a45792b82f7aa5b785f1b238f12a101057fea9e",
-      "90cb851732e71e2c9aaf8aab81130830339726e349060b4c43bd103568acc59e"
+      "90cb851732e71e2c9aaf8aab81130830339726e349060b4c43bd103568acc59e",
+      "b3e05d98290762e98fb70f333bc41c6d79be05e9dedc3ae3091f2242e2297df8",
+      "0ac79f201b05db9d55e0c913762df9a5f3f1c14d447a6b3d498cc29c856a4135",
+      "94d597a636f6798baaeb4a54222d1394e5f13cdc91da9c0210e6dd77824543a0",
+      "5adf96381ddd497f7d4a3f2916a0d1742500de1b9cda9b8f357886310a93bf70",
+      "6fc7dd6d5c3701ffe3abee1bb7d37098237d9a363b4020e3a85cccc370afe25c",
+      "0d3de519db39d72f37da531c439399ffce13daa60cadfad0fdbfce6409bf78b4",
+      "e34cb6724ad89169b0b1268ab1585e9e39ae7f9fc6c208b9e9909cd5727978b5",
+      "adbb587a53228eb2280ab6396b8914af96b83cff1cbbb1d4f69ac3aa337a5dd0"
     ],
     "https://feeds.bbci.co.uk/news/technology/rss.xml": [
       "3614458c64208efc6c6c26dd50631c649e6c0e961be4717eb3ad99dfa6497ac9",
@@ -1665,6 +1696,204 @@
         "en": "the government squeezes in one more startup stake before 2027"
       },
       "published_at": "2027-01-01 00:27:13 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "b9f5e562cc9b7359011ff6ca26b14dc6828cb067b23e1c10c86c6a1b6e00f70f",
+        "en": "68fd8167aa24fe6025f8fa45b4df1f6218948df4255ddd2d1482acf0d452f072"
+      },
+      "titles": {
+        "fa": "اختلال در ترافیک udp اینترنت ایران بازی های آنلاین و سرویس های ارتباطی تحت تأثیر قرار گرفتند",
+        "en": "disruption of udp traffic on the internet of iran online games and communication services were affected"
+      },
+      "published_at": "2027-01-01 10:19:58 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "f96bfc9c1f683ad83656071e3aaee255a39495ab2b7f44d454a5d2c298c717b3",
+        "en": "550a58a2dab3c3dffd3051cef6e80438c5a0e14c109565454258f211e4c05850"
+      },
+      "titles": {
+        "fa": "کیفیت اینترنت آزمون جدی سازمان تنظیم مقررات پس از افزایش تعرفه ها",
+        "en": "internet quality serious test of regulatory organization after increasing tariffs"
+      },
+      "published_at": "2027-01-01 09:05:59 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "555080a5a34a3b384621ea0d6ea3536fb5110a038176c7f78106f9527ea8dbb0",
+        "en": "ff531d9a86c252c0aa844265a385cc37b4169f61e1de2bcaad8c9fdae3cf7ae8"
+      },
+      "titles": {
+        "fa": "تایید افت کیفیت اینترنت در ماه های اخیر هاشمی بدون تضمین ارتقای کیفیت تعرفه افزایش پیدا نمی کند",
+        "en": "confirming the decline in internet quality in recent months hashmi without guaranteeing quality improvement the tariff will not increase"
+      },
+      "published_at": "2027-01-01 09:24:46 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "5a066ff79e449e862fd43a41dcf221417137832b001271e29a6934d9d5f1ffeb",
+        "en": "fa6f9d79d2d65e9c40d4a82115e12d0f82a224011adae4612bf36962d88d691e"
+      },
+      "titles": {
+        "fa": "سندیکای صنعت مخابرات افت کیفیت اینترنت نتیجه یک دهه کاهش سرمایه گذاری و اشباع ظرفیت شبکه است",
+        "en": "telecommunications industry syndicate the decline in internet quality is the result of a decade of reduced investment and saturation of network capacity"
+      },
+      "published_at": "2027-01-01 10:09:25 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "f7a0a88ab661b6f3a7562c22a525bb8fd691edd3689d3ab763015cf6b92312f1",
+        "en": "2c7346a5e1962b1f421d86f551cc88e27002c498ae6b3c182cdcf46daad0df46"
+      },
+      "titles": {
+        "fa": "بخشنامه استفاده از هوش مصنوعی در دانشگاه ها این ترم هم پابرجاست",
+        "en": "is the directive on the use of artificial intelligence in universities still valid this semester"
+      },
+      "published_at": "2027-01-01 10:30:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "1b221f4598195bf0bd2ad7064b7d1655e89f311de394bfa8a692d12722187bfb",
+        "en": "11a9468429f59c2b567e927433c172c1d76d951925748107f1a0569569c09d50"
+      },
+      "titles": {
+        "fa": "لائینی ملت ایران و رزمندگان پاسخ هر تهدید نظامی را سخت تر خواهند داد",
+        "en": "laini the iranian nation and fighters will give a tougher response to any military threat"
+      },
+      "published_at": "2027-01-01 10:21:49 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "4bdddd4d280396244a6a16d2ca52f77d22a9be94389c4eaee04aa20b241c23cf",
+        "en": "5be84c221bd742f733ba48c754b1564d7dbb9dc04dc1c65c16efe42f9cd4e59e"
+      },
+      "titles": {
+        "fa": "داداش زاده هواداران از بازگشت نوراللهی خوشحال می شوند کار تارتار در نیم فصل دوم سخت است",
+        "en": "dadashzadeh the fans will be happy to see noorollahi return tartar s work is difficult in the second half of the season"
+      },
+      "published_at": "2027-01-01 10:28:23 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "d6ee6e3157f4369978edcb6de5d8480b018e94acb781267c9c53e797a77efbec",
+        "en": "961d8bdcdc48da2bf2f12d8cdcc438b3cbe8fe5fed7c7832f6f4ac6ae7f7d201"
+      },
+      "titles": {
+        "fa": "امام جمعه رشت حمله آمریکا به کوبا سرپوش گذاشتن بر شکست از ایران است",
+        "en": "imam juma of rasht america s attack on cuba is to cover up the defeat of iran"
+      },
+      "published_at": "2027-01-01 10:35:20 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "001fac27e813fd6bf1cfe50f1cbe8df257922b8f06b2fd8459922889d3ef15b2",
+        "en": "30c0e9086cb4165b2328f6fcc78528f169ba2bb42df9ec4d9174f73a030ce9b5"
+      },
+      "titles": {
+        "fa": "هوش مصنوعی در برابر اصرار کاربر تسلیم می شود حتی در توصیه های پزشکی اورژانسی",
+        "en": "artificial intelligence gives in to the user s insistence even in emergency medical advice"
+      },
+      "published_at": "2027-01-01 10:39:50 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "ab3ddcd15e43425c341e778314b7e905e69d2342e0f6f25faa33880253781683",
+        "en": "7885bd253455cbf49cefce4f9b99e97394e6ee3483986358c714eb4fe4a2f12c"
+      },
+      "titles": {
+        "fa": "امام جمعه ایلام دشمنان در گرداب ایران قوی غرق می شوند",
+        "en": "imam juma of ilam enemies are drowning in the vortex of strong iran"
+      },
+      "published_at": "2027-01-01 10:48:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "95f779b4ae33cf71d5c79e8417bedd29772f46604021193cace6df4b356d3364",
+        "en": "d862ef7f71410cfaa65cf305722e57a24517448acdf6eff12f726c95e92f394f"
+      },
+      "titles": {
+        "fa": "مدل grok 5 بتا معرفی شد عملکرد فوق العاده در آزمون های مهندسی تسلا و اسپیس ایکس",
+        "en": "grok 5 beta model was introduced excellent performance in tesla and spacex engineering tests"
+      },
+      "published_at": "2027-01-01 04:57:25 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "a2e9c85ac5337e7bc5b16ea82ba46b175d5d9879ae50feb17e0dbb4818ccfebb",
+        "en": "94a0ef5473bbcb837fdcfdb779f5b57d4cb8cf578845354b79d0c4145a2bf95b"
+      },
+      "titles": {
+        "fa": "روزی که اینترنت مدرن متولد شد ۱۱ دی",
+        "en": "the day the modern internet was born december 11"
+      },
+      "published_at": "2027-01-01 05:30:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "65c5f7a727064fa1885815a65e0f4f1aeceab55d5d3f9f9286cd98c95c273564",
+        "en": "c3588a9416a46bfdec077ba8fe538e439c662ab32187e3341814e8af9959d40b"
+      },
+      "titles": {
+        "fa": "سقوط مرگبار بهمن در کشمیر هند بیش از ۶۰ نفر کشته شدند",
+        "en": "a deadly avalanche in indian kashmir more than 60 people were killed"
+      },
+      "published_at": "2027-01-01 05:33:27 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "1764a5ad6dd8de8d76a6af8ff954efc302bb5553c28b39643171f3471b2151c7",
+        "en": "96f1b6e4c8dca3875780ddeeaafb44ff493f0c9629ae9b16172a5d718682b1c0"
+      },
+      "titles": {
+        "fa": "روبیو در کنار ترامپ ونس در حاشیه حمله به کوبا و معادلات انتخابات ۲۰۲۸",
+        "en": "rubio next to trump vance on the sidelines the attack on cuba and the equations of the 2028 elections"
+      },
+      "published_at": "2027-01-01 05:35:32 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "e5c628061dd64a534570fca25982e2d1671faa37c001e171e5fb7ceb85cffd88",
+        "en": "9d9d4f4d4536a827640b65073ee156bba73d96fa89552f7bcb0caadb7c380510"
+      },
+      "titles": {
+        "fa": "فاجعه امنیتی اطلاعات کاربران کلاد دو سال ناخواسته به شرکتی دیگر ارسال می شد",
+        "en": "security disaster cloud users information was sent to another company unintentionally for two years"
+      },
+      "published_at": "2027-01-01 05:39:08 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "05c8aeff502a108e348e8899e308a0d373ac128b25ec86e2f3b7fdc014d2edea",
+        "en": "b3311d11a6ae110283733e077a44d245e9f07c5afd41ea45abc0fb7c555d169a"
+      },
+      "titles": {
+        "fa": "گوگل بوک ها هنوز جایگزین مناسبی برای لپ تاپ های ویندوزی و مک بوک نیستند",
+        "en": "google books are still not a good replacement for windows laptops and macbooks"
+      },
+      "published_at": "2027-01-01 05:54:37 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "6f0f2effbf83a474fd9fee21a781ba15feba39700b6dea5dccc8d74d03f0e837",
+        "en": "9f2f1548ad5c218923143e5c3f6b1c066bc720ad4511e231a724ad1091ec901c"
+      },
+      "titles": {
+        "fa": "روز رشت با طعم مکالمه رایگان هدیه ویژه همراه اول به گیلانی ها",
+        "en": "rasht day with the taste of free conversation special first companion gift to gilanis"
+      },
+      "published_at": "2027-01-01 06:19:57 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "8c73d77782311dc3f453511fe7404d4272c6941e758b8f4359ea69ee79a6471e",
+        "en": "14c97859261d494c6623de47dcd348a1e29eef3fb8f70a0013dd9d6e59e5ff40"
+      },
+      "titles": {
+        "fa": "داک گرافیکی ایسوس کنسول دستی را به سیستم گیمینگ قدرتمند تبدیل می کند",
+        "en": "asus graphics dock turns the handheld console into a powerful gaming system"
+      },
+      "published_at": "2027-01-01 06:22:41 UTC"
     }
   ]
 }
