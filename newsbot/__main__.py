@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import tempfile
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.parse
@@ -27,7 +28,10 @@ MAX_SEEN_EVENTS = 5000
 MAX_MESSAGE_LENGTH = 4000
 MAX_FEED_BYTES = 5_000_000
 MAX_ARTICLE_BYTES = 2_000_000
-MIN_BODY_LETTERS = 120
+MIN_BODY_LETTERS = 60
+MAX_REPORT_BODY_CHARS = 700
+MAX_NEWS_AGE = dt.timedelta(days=14)
+GOOGLE_TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -35,12 +39,58 @@ logger = logging.getLogger(__name__)
 _URL_RE = re.compile(r"https?://\S+", re.IGNORECASE)
 _PROMOTIONAL_RE = re.compile(
     r"\b(?:sponsored|advertisement|advertorial|promoted content|subscribe now|"
-    r"upgrade to (?:premium|pro)|paid subscription|unlock premium|"
+    r"upgrade to (?:premium|pro)|paid subscription|unlock premium|buy now|"
+    r"shop now|sign up now|start (?:your )?free trial|download our app|"
     r"i am an ai language model|as an ai language model)\b|"
     r"(?:تبلیغ(?:اتی)?|محتوای حمایت.?شده|خرید اشتراک|ارتقای مدل|"
-    r"نسخه.?ی پیشرفته|به.?عنوان یک مدل هوش مصنوعی)",
+    r"نسخه.?ی پیشرفته|به.?عنوان یک مدل هوش مصنوعی|همین حالا بخرید|"
+    r"ثبت.?نام کنید|رایگان امتحان کنید|دانلود اپلیکیشن)",
     re.IGNORECASE,
 )
+_TOPIC_PATTERNS = {
+    "internet": re.compile(
+        r"\binternet\b|\bweb\b|\bconnectivity\b|اینترنت|وب|اتصال",
+        re.IGNORECASE,
+    ),
+    "telecom": re.compile(
+        r"\btelecom(?:munications)?\b|\bcarrier\b|\boperator\b|\bisp\b|"
+        r"\b5g\b|\b4g\b|\bmobile network\b|اپراتور|مخابرات|ارتباطات|"
+        r"همراه|اینترنت ثابت|نسل پنجم|نسل چهارم",
+        re.IGNORECASE,
+    ),
+    "cloud": re.compile(
+        r"\bcloud\b|\bcloudflare\b|\baws\b|\bamazon web services\b|"
+        r"\bgoogle cloud\b|\bazure\b|\bgithub\b|\bmicrosoft\b|"
+        r"\bdata ?cent(?:er|re)\b|\bcdn\b|\bdns\b|ابر|دیتاسنتر|مرکز داده|"
+        r"کلاد|شبکه توزیع محتوا|زیرساخت ابری",
+        re.IGNORECASE,
+    ),
+    "security": re.compile(
+        r"\bcyber(?:security)?\b|\bhack(?:ed|ing)?\b|\bmalware\b|"
+        r"\bransomware\b|\bdata breach\b|\bvulnerability\b|\bexploit\b|"
+        r"\bsecurity patch\b|امنیت سایبری|هک|بدافزار|باج.?افزار|"
+        r"نشت اطلاعات|آسیب.?پذیری|رخنه|وصله امنیتی",
+        re.IGNORECASE,
+    ),
+    "ai": re.compile(
+        r"\bartificial intelligence\b|\bmachine learning\b|\bgenerative ai\b|"
+        r"\bopenai\b|\banthropic\b|\bdeepmind\b|\bai\b|هوش مصنوعی|"
+        r"یادگیری ماشین|مدل زبانی",
+        re.IGNORECASE,
+    ),
+    "technology": re.compile(
+        r"\btechnology\b|\btech\b|\bsoftware\b|\bsmartphone\b|\bstartup\b|"
+        r"\bsemiconductor\b|\bchipmaker\b|\boperating system\b|فناوری|"
+        r"تکنولوژی|نرم.?افزار|گوشی هوشمند|استارتاپ|تراشه|سیستم.?عامل",
+        re.IGNORECASE,
+    ),
+    "vpn": re.compile(
+        r"\bvpn\b|\bwireguard\b|\bopenvpn\b|\bquic\b|\bhttp/3\b|"
+        r"\bprotocol\b|\bencryption\b|وی.?پی.?ان|پروتکل|رمزنگاری|"
+        r"وایرگارد|کوئیک",
+        re.IGNORECASE,
+    ),
+}
 _IRAN_RE = re.compile(
     r"\biran(?:ian)?\b|ایران|ایرانی|تهران|وزارت ارتباطات|"
     r"سازمان تنظیم مقررات|شرکت ارتباطات زیرساخت|مرکز ماهر",
@@ -56,6 +106,18 @@ _CYBER_RE = re.compile(
     r"\bcyber(?:security)?\b|\bhack(?:ed|ing)?\b|\bmalware\b|"
     r"\bransomware\b|\bdata breach\b|\bvulnerability\b|\bexploit\b|"
     r"امنیت سایبری|هک|بدافزار|باج.?افزار|نشت اطلاعات|آسیب.?پذیری",
+    re.IGNORECASE,
+)
+_SENSITIVE_RE = re.compile(
+    r"\bcyberattack\b|\bcyber attack\b|\bhack(?:ed|ing)?\b|\bransomware\b|"
+    r"\bdata breach\b|\bdata leak\b|\bstolen data\b|\bfinancial loss(?:es)?\b|"
+    r"\blosses of\b|\baccused\b|\ballegation\b|\bblamed\b|\bsabotage\b|"
+    r"\bwar\b|\bterror(?:ism|ist)?\b|\bcasualt(?:y|ies)\b|"
+    r"\bdamage(?:s)?\b|\bpolitical interference\b|\belection fraud\b|"
+    r"\bsanctions\b|\bcensorship\b|\bstate-sponsored\b|"
+    r"حمله سایبری|حمله هکری|هک|باج.?افزار|نشت اطلاعات|سرقت داده|"
+    r"خسارت|زیان مالی|متهم|اتهام|خرابکاری|جنگ|تروریسم|تلفات|"
+    r"مداخله سیاسی|تقلب انتخاباتی|تحریم|سانسور|حمله دولتی",
     re.IGNORECASE,
 )
 _SENTENCE_RE = re.compile(r"(?<=[.!?؟])\s+")
@@ -86,19 +148,34 @@ def _plain_text(value):
     return "\n".join(line for line in lines if line)
 
 
-def _published_at(value):
+def _parse_timestamp(value):
     if not value:
-        return ""
+        return None
     try:
         parsed = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
         try:
             parsed = email.utils.parsedate_to_datetime(value)
         except (TypeError, ValueError, OverflowError):
-            return ""
+            return None
     if parsed.tzinfo is None:
-        return ""
-    return parsed.astimezone(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        return None
+    return parsed.astimezone(dt.timezone.utc)
+
+
+def _published_at(value):
+    parsed = _parse_timestamp(value)
+    return parsed.strftime("%Y-%m-%d %H:%M:%S UTC") if parsed else ""
+
+
+def _is_stale(entry, article=None):
+    published = _parse_timestamp(entry.get("published", "")) or _parse_timestamp(
+        (article or {}).get("date", "")
+    )
+    if not published:
+        return False
+    now = dt.datetime.now(dt.timezone.utc)
+    return published < now - MAX_NEWS_AGE or published > now + dt.timedelta(minutes=15)
 
 
 def parse_feed(xml_data, feed_name):
@@ -319,6 +396,90 @@ def _safe_https_url(url):
         return True
 
 
+def _digit_tokens(value):
+    normalized = value.translate(
+        str.maketrans(
+            "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩",
+            "01234567890123456789",
+        )
+    )
+    return Counter(re.findall(r"\d+(?:[.,:/-]\d+)*", normalized))
+
+
+def translate_text(value, target_language):
+    if target_language not in {"fa", "en"}:
+        raise ValueError("Google Translate target must be 'fa' or 'en'.")
+    value = _plain_text(value)
+    if not value or len(value) > 2000:
+        raise ValueError("Translation input must contain 1-2000 plain-text characters.")
+
+    source_language = _language(value) or "auto"
+
+    def translate_segment(segment):
+        query = urllib.parse.urlencode(
+            {
+                "client": "gtx",
+                "sl": source_language,
+                "tl": target_language,
+                "dt": "t",
+                "q": segment,
+            }
+        )
+        request = urllib.request.Request(
+            f"{GOOGLE_TRANSLATE_URL}?{query}",
+            headers={"User-Agent": USER_AGENT},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=15) as response:
+                result = json.loads(response.read())
+        except urllib.error.HTTPError as error:
+            raise RuntimeError(
+                f"Google Translate returned HTTP {error.code}."
+            ) from error
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
+            raise RuntimeError(
+                "Google Translate is unavailable or returned invalid data."
+            ) from error
+
+        try:
+            translated_segment = "".join(
+                item[0] for item in result[0] if item and item[0]
+            ).strip()
+        except (IndexError, TypeError) as error:
+            raise RuntimeError(
+                "Google Translate returned an unsupported response."
+            ) from error
+        if not translated_segment:
+            raise RuntimeError("Google Translate returned empty content.")
+        return translated_segment
+
+    translated_parts = []
+    for part in re.split(r"(\d+(?:[.,:/-]\d+)*)", value):
+        if not part or not part.strip() or re.fullmatch(
+            r"\d+(?:[.,:/-]\d+)*", part
+        ):
+            translated_parts.append(part)
+            continue
+        leading = part[: len(part) - len(part.lstrip())]
+        trailing = part[len(part.rstrip()) :]
+        end = len(part) - len(trailing) if trailing else len(part)
+        core = part[len(leading) : end]
+        if _letters(core) < 2:
+            translated_parts.append(part)
+            continue
+        translated_parts.append(
+            leading + translate_segment(core) + trailing
+        )
+    translated = "".join(translated_parts).strip()
+    if not translated or _PROMOTIONAL_RE.search(translated):
+        raise RuntimeError("Google Translate returned empty or non-news content.")
+    if _language(translated) != target_language:
+        raise RuntimeError("Google Translate did not return the requested language.")
+    if _digit_tokens(value) != _digit_tokens(translated):
+        raise RuntimeError("Google Translate changed numeric details; report withheld.")
+    return translated
+
+
 def _language(value):
     persian = sum("\u0600" <= char <= "\u06ff" for char in value)
     latin = sum(char.isascii() and char.isalpha() for char in value)
@@ -377,70 +538,221 @@ def _event_titles(entry):
     return {language: _key(entry[f"title_{language}"]) for language in ("fa", "en")}
 
 
-def prepare_entry(entry, feed, article=None):
-    title_fa, title_en = _bilingual_title(entry.get("title", ""))
-    content = _bilingual_body(entry.get("description", ""))
+def _topic_categories(value):
+    return [name for name, pattern in _TOPIC_PATTERNS.items() if pattern.search(value)]
+
+
+def _excerpt(value):
+    value = _plain_text(value)
+    if len(value) <= MAX_REPORT_BODY_CHARS:
+        return value
+    chunks = []
+    for paragraph in value.splitlines():
+        sentences = _SENTENCE_RE.split(paragraph)
+        for sentence in sentences:
+            sentence = sentence.strip()
+            if not sentence:
+                continue
+            candidate = "\n".join(chunks + [sentence])
+            if len(candidate) > MAX_REPORT_BODY_CHARS:
+                return "\n".join(chunks).strip()
+            chunks.append(sentence)
+    return "\n".join(chunks).strip()
+
+
+def _source_content(entry, article):
     article = article or {}
     article_titles = article.get("titles", {})
     article_bodies = article.get("bodies", {})
+    title_fa, title_en = _bilingual_title(entry.get("title", ""))
     title_fa = article_titles.get("fa") or title_fa
     title_en = article_titles.get("en") or title_en
+
+    rss_bodies = _bilingual_body(entry.get("description", ""))
+    bodies = {
+        language: article_bodies.get(language, "")
+        for language in ("fa", "en")
+    }
     for language in ("fa", "en"):
-        if _letters(article_bodies.get(language, "")) >= MIN_BODY_LETTERS:
-            content[language] = article_bodies[language]
-    if not title_fa or not title_en:
+        if _letters(bodies[language]) < MIN_BODY_LETTERS:
+            bodies[language] = rss_bodies[language]
+
+    if (
+        _letters(bodies["fa"]) >= MIN_BODY_LETTERS
+        and _letters(bodies["en"]) >= MIN_BODY_LETTERS
+        and title_fa
+        and title_en
+    ):
+        return {
+            "direct_bilingual": True,
+            "title_fa": title_fa,
+            "title_en": title_en,
+            "body_fa": bodies["fa"],
+            "body_en": bodies["en"],
+        }
+
+    raw_title = _plain_text(entry.get("title", ""))
+    available = [
+        language
+        for language in ("fa", "en")
+        if _letters(bodies.get(language, "")) >= MIN_BODY_LETTERS
+    ]
+    if not available:
+        detected_language = _language(raw_title)
+        if detected_language and _letters(rss_bodies[detected_language]) >= MIN_BODY_LETTERS:
+            bodies[detected_language] = rss_bodies[detected_language]
+            available = [detected_language]
+    if not available:
+        return {}
+
+    title_languages = {
+        "fa": title_fa,
+        "en": title_en,
+    }
+    title_language = next(
+        (language for language in ("fa", "en") if title_languages[language]),
+        "",
+    )
+    source_language = (
+        title_language
+        if title_language in available
+        else max(available, key=lambda language: _letters(bodies[language]))
+    )
+    source_title = title_languages[source_language] or raw_title
+    if not source_title:
+        return {}
+    return {
+        "direct_bilingual": False,
+        "source_language": source_language,
+        "source_title": source_title,
+        "source_body": bodies[source_language],
+    }
+
+
+def _key_points(value):
+    sentences = [
+        sentence.strip()
+        for sentence in _SENTENCE_RE.split(value)
+        if sentence.strip()
+    ]
+    if len(sentences) < 2:
+        sentences = [part.strip() for part in value.splitlines() if part.strip()]
+    return sentences[:3]
+
+
+def prepare_entry(entry, feed, article=None, translator=translate_text):
+    article = article or {}
+    source = _source_content(entry, article)
+    if not source:
+        return None
+    if source["direct_bilingual"]:
+        title_fa, title_en = source["title_fa"], source["title_en"]
+        body_fa, body_en = source["body_fa"], source["body_en"]
+        source_language = "fa"
+        source_title = title_fa
+        source_body = body_fa
+    else:
+        source_language = source["source_language"]
+        source_title = source["source_title"]
+        source_body = source["source_body"]
+    if not source_language or _letters(source_body) < MIN_BODY_LETTERS:
         return None
 
-    bodies = {language: content[language] for language in ("fa", "en")}
+    source_body = _excerpt(source_body)
+    if _letters(source_body) < MIN_BODY_LETTERS:
+        return None
+    source_bodies = (
+        [source.get("body_fa", ""), source.get("body_en", "")]
+        if source["direct_bilingual"]
+        else [source_body]
+    )
+    searchable = " ".join(
+        [entry.get("title", ""), source_body]
+        + entry.get("categories", [])
+        + source_bodies
+    )
+    categories = _topic_categories(searchable)
+    if not categories or _PROMOTIONAL_RE.search(searchable):
+        return None
+    if not source_title or _PROMOTIONAL_RE.search(source_title):
+        return None
+
+    if source["direct_bilingual"]:
+        title_fa = _excerpt(title_fa)
+        title_en = _excerpt(title_en)
+        body_fa = _excerpt(body_fa)
+        body_en = _excerpt(body_en)
+    else:
+        target_language = "en" if source_language == "fa" else "fa"
+        translated_report = translator(
+            f"{source_title}\n\n{source_body}",
+            target_language,
+        )
+        translated_parts = re.split(r"\n\s*\n", translated_report, maxsplit=1)
+        if len(translated_parts) != 2:
+            translated_title = translator(source_title, target_language)
+            translated_body = translator(source_body, target_language)
+        else:
+            translated_title, translated_body = translated_parts
+        translated_title = translated_title.strip()
+        translated_body = translated_body.strip()
+        if source_language == "fa":
+            title_fa, title_en = source_title, translated_title
+            body_fa, body_en = source_body, translated_body
+        else:
+            title_en, title_fa = source_title, translated_title
+            body_en, body_fa = source_body, translated_body
+
+    title_fa = _excerpt(title_fa)
+    title_en = _excerpt(title_en)
+    body_fa = _excerpt(body_fa)
+    body_en = _excerpt(body_en)
+    bodies = {"fa": body_fa, "en": body_en}
     if any(_letters(body) < MIN_BODY_LETTERS for body in bodies.values()):
         return None
-    points = {
-        language: _SENTENCE_RE.split(body)[:3]
-        for language, body in bodies.items()
-    }
-    if any(len(items) < 3 or any(not item.strip() for item in items) for items in points.values()):
-        return None
-
-    source = entry.get("feed_name") or feed["name"]
-    searchable = " ".join(
-        [entry.get("title", ""), entry.get("description", "")]
-        + entry.get("categories", [])
-        + [article_bodies.get("fa", ""), article_bodies.get("en", "")]
-    )
-    if _PROMOTIONAL_RE.search(searchable):
-        return None
-    if any(_PROMOTIONAL_RE.search(body) for body in bodies.values()):
+    points = {language: _key_points(body) for language, body in bodies.items()}
+    if any(not language_points for language_points in points.values()):
         return None
 
     published_at = _published_at(entry.get("published", "")) or _published_at(
         article.get("date", "")
     )
-    if not published_at:
+    if not published_at or _is_stale(entry, article):
         return None
 
+    source = feed["name"]
+    topic_text = " ".join(
+        [entry.get("title", ""), source_body]
+        + entry.get("categories", [])
+    )
     prepared = {
         **entry,
         "source": source,
+        "sources": [source],
+        "source_group": feed.get("publisher_group")
+        or urllib.parse.urlparse(feed["url"]).hostname,
         "title_fa": title_fa,
         "title_en": title_en,
-        "body_fa": bodies["fa"],
-        "body_en": bodies["en"],
+        "body_fa": body_fa,
+        "body_en": body_en,
         "points_fa": points["fa"],
         "points_en": points["en"],
         "published_at": published_at,
-        "status_fa": "تأییدشده" if feed.get("official") else "گزارش‌شده",
-        "status_en": "Confirmed" if feed.get("official") else "Reported",
+        "status_fa": "گزارش‌شده",
+        "status_en": "Reported",
         "warning_fa": (
-            "این متن فقط محتوای دوزبانهٔ منبع را بازتاب می‌دهد؛ "
-            "تأیید مستقل جزئیات انجام نشده است."
+            "این متن گزیده و برگردانِ وفادار به منبع است؛ جزئیات حساس تا تأیید مستقل قطعی نیست."
         ),
         "warning_en": (
-            "This report reflects only the source's bilingual content; "
-            "its details have not been independently verified."
+            "This is a source-based excerpt and translation; sensitive details remain "
+            "unconfirmed until independently verified."
         ),
-        "iran_related": bool(_IRAN_RE.search(searchable)),
-        "urgent": bool(_URGENT_RE.search(searchable)),
-        "cyber": bool(_CYBER_RE.search(searchable)),
+        "iran_related": bool(_IRAN_RE.search(topic_text)),
+        "urgent": bool(_URGENT_RE.search(topic_text)),
+        "cyber": bool(_CYBER_RE.search(topic_text)),
+        "sensitive": bool(_SENSITIVE_RE.search(topic_text)),
+        "official": bool(feed.get("official")),
+        "categories": categories,
     }
     prepared["fingerprints"] = _event_fingerprints(prepared)
     prepared["event_titles"] = _event_titles(prepared)
@@ -590,13 +902,135 @@ def _raw_importance(entry, feed):
     )
 
 
-def process_feeds(config, state, fetch, publish, fetch_article_page=None):
+_TITLE_STOPWORDS = {
+    "a", "an", "and", "at", "by", "for", "from", "in", "into", "is",
+    "of", "on", "or", "the", "to", "with", "در", "از", "به", "برای",
+    "و", "این", "آن", "یک", "را", "با", "های", "می", "service",
+    "services", "system", "systems", "near", "disruption", "outage",
+}
+
+
+def _same_event(left, right):
+    left_title = _key(left["title_en"])
+    right_title = _key(right["title_en"])
+    if left_title == right_title:
+        return True
+    left_words = _title_tokens(left_title)
+    right_words = _title_tokens(right_title)
+    common = left_words & right_words
+    if len(common) < 3 or len(left_words) < 3 or len(right_words) < 3:
+        return False
+    overlap = len(common) / len(left_words | right_words)
+    return overlap >= 0.40 or difflib.SequenceMatcher(
+        None, left_title, right_title
+    ).ratio() >= 0.93
+
+
+def _title_tokens(value):
+    tokens = set(value.split()) - _TITLE_STOPWORDS
+    normalized = set()
+    for token in tokens:
+        if len(token) > 6 and token.endswith("ions"):
+            token = token[:-3] + "ion"
+        elif len(token) > 5 and token.endswith("ies"):
+            token = token[:-3] + "y"
+        elif len(token) > 5 and token.endswith("es"):
+            token = token[:-2]
+        elif len(token) > 4 and token.endswith("s"):
+            token = token[:-1]
+        normalized.add(token)
+    return normalized
+
+
+def _source_group(feed):
+    explicit_group = feed.get("publisher_group")
+    if explicit_group:
+        return explicit_group
+    host = (urllib.parse.urlparse(feed["url"]).hostname or "").lower()
+    host = host.removeprefix("www.")
+    parts = host.split(".")
+    if len(parts) > 2 and parts[-1] in {"com", "org", "net", "co", "gov", "ac"}:
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:]) if len(parts) > 1 else host
+
+
+def _apply_evidence(group):
+    unique_publishers = {
+        candidate["source_group"] for candidate in group if candidate["source_group"]
+    }
+    is_official = any(candidate["official"] for candidate in group)
+    is_sensitive = any(candidate["sensitive"] for candidate in group)
+    representative = max(
+        group,
+        key=lambda candidate: (
+            candidate["official"],
+            candidate["iran_related"],
+            candidate["urgent"],
+            candidate.get("priority", 0),
+        ),
+    )
+    if is_sensitive and len(unique_publishers) < 2:
+        return None
+    if is_official:
+        status_fa, status_en = "تأییدشده", "Confirmed"
+        warning_fa = "این گزارش بازتاب‌دهندهٔ اطلاعیهٔ مستقیم منبع رسمی است."
+        warning_en = "This report reflects a direct notice from the official source."
+    elif len(unique_publishers) >= 2:
+        status_fa, status_en = "گزارش‌شده", "Reported"
+        warning_fa = "این گزارش در دو یا چند منبع مستقل منتشر شده است."
+        warning_en = "This report has been carried by two or more independent sources."
+    elif (
+        any(
+            candidate["urgent"]
+            and (
+                candidate["iran_related"]
+                or candidate.get("priority", 0) >= 90
+            )
+            for candidate in group
+        )
+        and not is_sensitive
+        and _letters(representative["body_fa"]) >= 160
+    ):
+        status_fa, status_en = "در حال بررسی", "Under investigation"
+        warning_fa = (
+            "گزارش اولیه از یک منبع است؛ علت و جزئیات رخداد هنوز مستقلاً تأیید نشده‌اند."
+        )
+        warning_en = (
+            "This is an initial single-source report; the cause and details have not "
+            "been independently confirmed."
+        )
+    else:
+        status_fa, status_en = "گزارش‌شده", "Reported"
+        warning_fa = "جزئیات بر پایهٔ گزارش منبع ذکرشده است و تأیید مستقل نشده است."
+        warning_en = "Details are attributed to the named source and are not independently confirmed."
+
+    source_names = list(dict.fromkeys(candidate["source"] for candidate in group))
+    representative["sources"] = source_names
+    representative["source"] = "، ".join(source_names[:3])
+    if len(source_names) > 3:
+        representative["source"] += f" و {len(source_names) - 3} منبع دیگر"
+    representative["status_fa"] = status_fa
+    representative["status_en"] = status_en
+    representative["warning_fa"] = warning_fa
+    representative["warning_en"] = warning_en
+    representative["_group"] = group
+    return representative
+
+
+def process_feeds(
+    config,
+    state,
+    fetch,
+    publish,
+    fetch_article_page=None,
+    translate=translate_text,
+):
     seen_by_feed = state.setdefault("seen_by_feed", {})
     initialized_feeds = state.setdefault("initialized_feeds", {})
     seen_events = state.setdefault("seen_events", [])
     errors = 0
     raw_candidates = []
-    invalid_ids = []
+    permanently_skipped = []
     feeds = config["feeds"]
     with ThreadPoolExecutor(max_workers=min(10, max(1, len(feeds)))) as executor:
         pending = [
@@ -606,7 +1040,9 @@ def process_feeds(config, state, fetch, publish, fetch_article_page=None):
         fetched = []
         for feed, future in pending:
             try:
-                fetched.append((feed, future.result()))
+                entries = future.result()
+                fetched.append((feed, entries))
+                logger.info("Fetched %d entries from %s.", len(entries), feed["name"])
             except Exception:
                 logger.exception("Could not read feed %s (%s)", feed["name"], feed["url"])
                 errors += 1
@@ -639,6 +1075,13 @@ def process_feeds(config, state, fetch, publish, fetch_article_page=None):
         )
     )
     raw_candidates = raw_candidates[: config["max_items_per_cycle"] * 2]
+    logger.info(
+        "Fetched %d feed entries from %d/%d sources; evaluating %d recent candidates.",
+        sum(len(entries) for _, entries in fetched),
+        len(fetched),
+        len(feeds),
+        len(raw_candidates),
+    )
     article_pages = [{} for _ in raw_candidates]
     article_errors = [False for _ in raw_candidates]
     if fetch_article_page:
@@ -663,21 +1106,59 @@ def process_feeds(config, state, fetch, publish, fetch_article_page=None):
                     article_errors[index] = True
 
     candidates = []
-    for index, (url, identity, entry, feed) in enumerate(raw_candidates):
-        prepared = prepare_entry(entry, feed, article_pages[index])
-        if prepared is None:
-            if not article_errors[index]:
-                invalid_ids.append((url, identity))
-            continue
-        try:
-            format_message(prepared)
-        except ValueError:
-            logger.warning("Skipping an oversized bilingual report from %s", feed["name"])
-            invalid_ids.append((url, identity))
-            continue
-        candidates.append((url, identity, prepared, feed))
+    retry_count = 0
+    with ThreadPoolExecutor(
+        max_workers=min(5, max(1, len(raw_candidates)))
+    ) as executor:
+        preparation_futures = [
+            executor.submit(
+                prepare_entry,
+                entry,
+                feed,
+                article_pages[index],
+                translate,
+            )
+            for index, (_, _, entry, feed) in enumerate(raw_candidates)
+        ]
+        for index, ((url, identity, entry, feed), future) in enumerate(
+            zip(raw_candidates, preparation_futures)
+        ):
+            try:
+                prepared = future.result()
+            except Exception:
+                logger.exception(
+                    "Could not translate or prepare an item from %s", feed["name"]
+                )
+                errors += 1
+                retry_count += 1
+                continue
+            if prepared is None:
+                if not article_errors[index]:
+                    searchable = " ".join(
+                        [entry.get("title", ""), entry.get("description", "")]
+                        + entry.get("categories", [])
+                    )
+                    if (
+                        _PROMOTIONAL_RE.search(searchable)
+                        or not _topic_categories(searchable)
+                        or _is_stale(entry, article_pages[index])
+                    ):
+                        permanently_skipped.append((url, identity))
+                    else:
+                        retry_count += 1
+                continue
+            prepared["priority"] = feed.get("priority", 0)
+            try:
+                format_message(prepared)
+            except ValueError:
+                logger.warning(
+                    "Skipping an oversized bilingual report from %s", feed["name"]
+                )
+                retry_count += 1
+                continue
+            candidates.append((url, identity, prepared, feed))
 
-    for url, identity in invalid_ids:
+    for url, identity in permanently_skipped:
         seen_by_feed.setdefault(url, []).append(identity)
 
     candidates.sort(
@@ -686,20 +1167,54 @@ def process_feeds(config, state, fetch, publish, fetch_article_page=None):
             item[2]["published_at"],
         )
     )
+    event_groups = []
+    for candidate in candidates:
+        for group in event_groups:
+            if _same_event(candidate[2], group[0][2]):
+                group.append(candidate)
+                break
+        else:
+            event_groups.append([candidate])
+
     published_count = 0
-    for url, identity, entry, feed in candidates:
+    for group in event_groups:
+        evidence_group = [
+            {
+                **candidate[2],
+                "source_group": _source_group(candidate[3]),
+                "priority": candidate[3].get("priority", 0),
+            }
+            for candidate in group
+        ]
+        entry = _apply_evidence(evidence_group)
+        if entry is None:
+            logger.warning(
+                "Withheld a sensitive report lacking independent corroboration: %s",
+                group[0][2]["title_en"],
+            )
+            retry_count += len(group)
+            continue
+        group_ids = [(candidate[0], candidate[1]) for candidate in group]
         if _is_duplicate(entry, seen_events):
-            seen_by_feed.setdefault(url, []).append(identity)
+            for url, identity in group_ids:
+                seen_by_feed.setdefault(url, []).append(identity)
             continue
         if published_count >= config["max_items_per_cycle"]:
             continue
         try:
+            format_message(entry)
+        except ValueError:
+            logger.warning("Withholding oversized report: %s", entry["title_en"])
+            retry_count += len(group)
+            continue
+        try:
             publish(entry)
         except Exception:
-            logger.exception("Could not publish an item from %s", feed["name"])
+            logger.exception("Could not publish a report from %s", entry["source"])
             errors += 1
             continue
-        seen_by_feed.setdefault(url, []).append(identity)
+        for url, identity in group_ids:
+            seen_by_feed.setdefault(url, []).append(identity)
         seen_events.append(
             {
                 "fingerprints": entry["fingerprints"],
@@ -714,13 +1229,22 @@ def process_feeds(config, state, fetch, publish, fetch_article_page=None):
     for url, identities in seen_by_feed.items():
         seen_by_feed[url] = identities[-MAX_SEEN_PER_FEED:]
     state["initialized_feeds"] = initialized_feeds
+    logger.info(
+        "News cycle finished: %d reports published, %d candidates deferred for retry, "
+        "%d items permanently skipped, %d errors.",
+        published_count,
+        retry_count,
+        len(permanently_skipped),
+        errors,
+    )
     return errors
 
 
 def main():
+    dry_run = os.environ.get("NEWSBOT_DRY_RUN", "").lower() == "true"
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chat_id = os.environ.get("TELEGRAM_CHAT_ID")
-    if not token or not chat_id:
+    if not dry_run and (not token or not chat_id):
         logger.error("Set the TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets.")
         return 2
 
@@ -743,6 +1267,7 @@ def main():
             or not parsed_url.hostname
             or not _safe_https_url(feed["url"])
             or not isinstance(feed.get("priority", 0), int)
+            or isinstance(feed.get("priority", 0), bool)
             or not isinstance(feed.get("official", False), bool)
         ):
             logger.error("Each feed must contain a name, HTTPS URL, and valid metadata.")
@@ -752,15 +1277,29 @@ def main():
         STATE_PATH,
         {"seen_by_feed": {}, "initialized_feeds": {}, "seen_events": []},
     )
+
+    def publish(entry):
+        if dry_run:
+            logger.info(
+                "DRY RUN: prepared %s report from %s.",
+                entry["status_en"],
+                entry["source"],
+            )
+            return
+        send_telegram(token, chat_id, entry)
+
     errors = process_feeds(
         config,
         state,
         fetch_feed,
-        lambda entry: send_telegram(token, chat_id, entry),
+        publish,
         fetch_article,
     )
-    save_state(STATE_PATH, state)
-    return 1 if errors else 0
+    if dry_run:
+        logger.info("Dry run complete; delivery state was not changed.")
+    else:
+        save_state(STATE_PATH, state)
+    return 0 if dry_run else 1 if errors else 0
 
 
 if __name__ == "__main__":

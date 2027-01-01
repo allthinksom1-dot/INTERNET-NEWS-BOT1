@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Fetch, translate, and validate reports without posting or saving state
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -33,10 +39,11 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: "@INewsFA"
+          NEWSBOT_DRY_RUN: ${{ inputs.dry_run || false }}
         run: python -m newsbot
 
       - name: Save delivery state
-        if: ${{ always() && steps.run-bot.outcome != 'skipped' }}
+        if: ${{ always() && steps.run-bot.outcome != 'skipped' && github.ref == 'refs/heads/main' && inputs.dry_run != true }}
         run: |
           if ! git diff --quiet -- data/seen.json; then
             git config user.name "github-actions[bot]"
