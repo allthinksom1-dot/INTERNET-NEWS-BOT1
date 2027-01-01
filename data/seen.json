@@ -456,7 +456,12 @@
       "11f2bbd0271470219e485fc8969f725d5302b93981b1f158c3db61882df334ad",
       "93305695183b273b9bc3efd9397204f2f104c440df20d6da8f50eb61e1bfd78e",
       "61bd41a6a4f6a5129f7a2161dc56861aa605b08c0d2cb6f1e88bdc196df05ad2",
-      "e5ba10bdfe0a2e078b677b1639ab22eb6890389a95d98ca71227453eb144a9b8"
+      "e5ba10bdfe0a2e078b677b1639ab22eb6890389a95d98ca71227453eb144a9b8",
+      "5fa0813d88da4df469dbdc9c37d3abb14740ef28db32b60e48cca9e329c76c84",
+      "9eabae4c57fe6055478cf226021a8453086ed9a72ee0220e764cf87ee9b9a51e",
+      "7518f1923e7a3e1f1e3ff0857b2e6f0fe5ab28c850fcc06ede21b6ebde0f7af6",
+      "2d343d3b6dd68b0697440ed7ead549a26c3291ec5be42368430a26fa841c7e1a",
+      "a59246c3dd56d6abcb69ecdea7a6aa763d339db07d45b9d24205b10214622ea7"
     ],
     "https://feeds.bbci.co.uk/news/technology/rss.xml": [
       "3614458c64208efc6c6c26dd50631c649e6c0e961be4717eb3ad99dfa6497ac9",
@@ -498,7 +503,8 @@
       "0fd122cdb10516e308a18a2346a089eb1b517e95a42eb8bd05fc4c5242c307a1",
       "076e389c3a3c4bdb14000f8938b514c4788f0ebd9243e02c3f63c659334b172a",
       "0fcd41bf70d7710bc20e0eb54188cda4969cd16c1fcade24cb6b31fd52ec89db",
-      "d039d72dca5933015297ad64710f94c07dbb648ac5803f1399ab19768f3c5573"
+      "d039d72dca5933015297ad64710f94c07dbb648ac5803f1399ab19768f3c5573",
+      "6e6e3bbcc8a0441d3b29c4721d5717beed51957ac5b7eee1e6f6400e87e137b9"
     ],
     "https://www.theverge.com/rss/index.xml": [
       "9246625904318d29de92a535769efbb567ee33c18bd3fb424be255a84f89ec9f",
@@ -597,7 +603,8 @@
       "16068588fa302a3db17c830937756a6ef48cbaa6c8084aa257086988be4ddb0f",
       "016367f8df8f297f514beabfc833aecce91d2ea7b4b02d79022ca30a4bb934e3",
       "58bff2b7022783af726e60b9ea6173daff0ff227d6408c4141d9eaaaaf25fe8c",
-      "5fa0e04f46aef0cdaba48c2eeb6ce83192dfac554064a30682aa19100a0f766f"
+      "5fa0e04f46aef0cdaba48c2eeb6ce83192dfac554064a30682aa19100a0f766f",
+      "58c9aaacdb16caa325b2a100b39049b02e058f316d0ac86edc6c1cab95c45414"
     ],
     "https://therecord.media/feed": [
       "49443a99a5b4576fc28330a92ca93d6d540f7de81bef32cbdf910de94c212d1b",
@@ -679,7 +686,8 @@
       "31ef4a9a04c132ab2b2711db07b8d3d85d16c9401f36cb407713a41b5f1f09bb",
       "561b229bfefdece7c63497b574c3b45455f7f991f9bd46a3f791c441e6941198",
       "dfc2bca2489a669a86071044631049bd31dd6b0770d113e42b68b94b1401d14f",
-      "466411540763a744c4f829c43c1479f5fb76e0096e46fdb7cd919ef8f077d27b"
+      "466411540763a744c4f829c43c1479f5fb76e0096e46fdb7cd919ef8f077d27b",
+      "03d57a6186f15125a605129e785d5a42d67347e730e8105cb9be33c5b56a53cb"
     ],
     "https://blog.cloudflare.com/rss/": [
       "1c6f9a8d517bcf94323e1b39036656999e87599aaf661f37d587a0266392d028",
@@ -698,7 +706,10 @@
       "16c5d98b365b93633ddb4e389c89583ceeb903e4dcc98198a90adbb9b96e3abf",
       "671cf55ff246ad9f8dcbeb1adce8c3b0fb51facbd7aa43944848973ca19f2bc7",
       "ae77fd1de00b341bb943ac352132909ae3f80e8b24af819e0b039052926c2bfd",
-      "9e40bad150109834b3ac1063fd6545f2e88d33554640888c0697b3b777e47a5d"
+      "9e40bad150109834b3ac1063fd6545f2e88d33554640888c0697b3b777e47a5d",
+      "51d7875c85c1a319850519cdca4f88b9f715f16aaf391c2d6f599917af039a9a",
+      "dd180988e4bbe623ef85cb9a2cdac5bf038e67d33fc576e73bd18f0267c0dca8",
+      "b6b7169bdc7c379e677796ff5540a659cd79c7d3926ee1d6c090fcaf6da5cdb0"
     ],
     "https://www.cisa.gov/cybersecurity-advisories/all.xml": [
       "6c534987f6b9c23dfd5cf323899487f25db373f6a2d9810d1f6e7c6b38a5c494",
@@ -1109,7 +1120,9 @@
       "c067c90918423637eede108140f1f63fb9de20fc54e9579d8313db1d2c6960df",
       "bf2b740147b98cfb4b9e36a4ea86bc75b5c24a95062c1687cc969721a12ee4a4",
       "7c3ec056c9b7d81ddd4eab67038990cd9b138094968db5248cbe9c74dc36cea5",
-      "027aee3189597a4acbcec86e43013f10bdc06d5d6df40f591ee802b99d3c01a1"
+      "027aee3189597a4acbcec86e43013f10bdc06d5d6df40f591ee802b99d3c01a1",
+      "43d9745da3403aca70a88cddd745bd820c1839c8869f7a4ea21578679e7fc523",
+      "3a1a02a045c91baf247b3c4fd49e619f65e4c1637b1b8254a90460eb47db4ca3"
     ],
     "https://status.aws.amazon.com/rss/all.rss": [
       "1225a195c677d648ebf2a507a7ccb58d5b868a6328a38cc9419ff362097791ff",
@@ -1205,7 +1218,9 @@
       "452ea2744bb0dc1f13f2678d6f9a7875f6844c03f6f7b16449367c16631488e7",
       "34ed5274a407d819c05ae7125e2fcac4c374febc4bb8d33ad90dae6a1c59d56c",
       "f9c770def25787048b7aed7373885e06c7a87d1eb0b92459cbc995d85fcfba58",
-      "dd4326a52b06781f020b50a23a557e420bff88f17482f7b5b4e95cf8d812db1d"
+      "dd4326a52b06781f020b50a23a557e420bff88f17482f7b5b4e95cf8d812db1d",
+      "15f1d7f24fb9dd0dfa0274652cd34b9a89d50cfab1610c3151eb3f2d8171342b",
+      "b6afcaf691e39351a4e5bd6f220520e3b7bdeea00f1a792e8e6b32bf454903de"
     ],
     "https://www.githubstatus.com/history.rss": [
       "547076a0bd02d5a6b53e9a52486bdc9863c9665de5a389d8cad5fa163ad9d561",
@@ -1239,7 +1254,9 @@
       "3a19317d9d9fd2768bf8ef9a7abfae520a1b1bdb1252548764f837c45a92f459",
       "fbfc7ebdbca4f8e67a8ee9f075653878492fb632cc15c5907513947244f91673",
       "8886a2309671004773d82c3a6169b0adf0c58f262dd1f21b2d64a736265c49a5",
-      "905f82c811141e591494611b79cb2caa38304a8ff3517f2edc75a4316bc173bb"
+      "905f82c811141e591494611b79cb2caa38304a8ff3517f2edc75a4316bc173bb",
+      "f5db577139ff877569f06f33683fc777d385780289b5180a1150e81dc6684d62",
+      "53eed556f56b32c18d34de552ff086775bc2e6b1fea5466a2ec7b752bba6f1d9"
     ],
     "https://www.microsoft.com/en-us/security/blog/feed/": [
       "d86f8808d3bd94dca83fe77252d087336b80d129a91c10cdd27ad313543ecc59",
@@ -1249,7 +1266,9 @@
       "a7546261d731b542141c0d02da915dccc8a5ae6eb8dae77dfc1a33037b1d9824",
       "765eace2f89890d6b184d2f0ace43fe4cc061c83d5c846f5c6e6b76b9a385ac6",
       "17efe9c89b0cd746879423f2a0dec71dff37a6745ed2698db20464e8f42b4ba4",
-      "f2e5828dbc06e41518ff0981d30baf4833b7b5d51c381ec5fce484a9d437facc"
+      "f2e5828dbc06e41518ff0981d30baf4833b7b5d51c381ec5fce484a9d437facc",
+      "90c43e02ab5b882600d7931154b071ddf2d405752e40438ce6f6bd0c1ac85e50",
+      "bdff42e96bd064e94b94c589564fd9c86fad8799b3519838137aa661625efd76"
     ],
     "https://aws.amazon.com/blogs/security/feed/": [
       "dd31d1c94e811e20ca6568cbf2f32fb448b489e8b4f58aa128e62d0513be20ca",
@@ -1269,7 +1288,9 @@
       "9235718cd591081f6aa86d53f3e645610c23f6cf36a91128361d3a8b23fc555f",
       "dc7f95ae460ef2939166a7a4837aac24d6671193cef9b9b582fb84aa52a3383a",
       "d8b95320a1c0840611f1e82d791c4e208c19d758bb71d3c0a20f8c55c692c851",
-      "8546d8457d4a373a79e8ee6c30fd2be7909271b821070629e5148711712b7bbb"
+      "8546d8457d4a373a79e8ee6c30fd2be7909271b821070629e5148711712b7bbb",
+      "5c56e18d33c2740db99b4d15193e188f5504b565736eafc47161d12ce56ee9a5",
+      "580d4373667f4c83c0b93fc7d0b669953cdda1b7f49f87b044612a9ad02b8416"
     ]
   },
   "initialized_feeds": {
@@ -1405,6 +1426,182 @@
         "en": "aws achieves 2026 c5 type 2 attestation report with 186 services in scope"
       },
       "published_at": "2026-12-21 18:41:58 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "4cb3632dc7000241258e9ad583a8f5192d0396617a3a1e651fc7455cf26c861e",
+        "en": "487952c4553ec538897173457c759031706e0c634fbafc60971ad863532d216a"
+      },
+      "titles": {
+        "fa": "سامانه بارشی جمعه و شنبه بخش هایی از کشور را فرا می گیرد",
+        "en": "the rainy system covers parts of the country on friday and saturday"
+      },
+      "published_at": "2027-01-01 04:50:38 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "b8e981dd4007389633a5923c2c61d3ccd6e0597bc9e8ef1909dce7ecd6f88054",
+        "en": "37655a78bb45ebdf380f4a793d020af09595eb7c4e0c1eb38e1b395d59408d23"
+      },
+      "titles": {
+        "fa": "تخریب کلیشه های ضد ایرانی به دست انسان رسانه های خارجی",
+        "en": "destruction of anti iranian stereotypes by the hands of foreign media"
+      },
+      "published_at": "2027-01-01 05:00:46 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "20b39d9d14fc5e20df1ce4ca87ace933db2fd8030895aae3fc13399abb242af0",
+        "en": "394526b9ba18491183cecc0c85dff91a1ae693a64f088b4c502f17a5b166e8d6"
+      },
+      "titles": {
+        "fa": "معرفی waf خودمختار حمله در الگو است",
+        "en": "introducing autonomous waf the attack is in the pattern"
+      },
+      "published_at": "2026-12-22 20:50:57 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "ee55938c2affb55222de261f3578e6b9a28f359c6512e5a3aceec5fcbb4ea15b",
+        "en": "dae6cfe7bc155a50c4b9500da188799158f521b01f787c657148b5882cf8fee1"
+      },
+      "titles": {
+        "fa": "github عجله دارد تا نقصی را برطرف کند که می تواند گردش کار ci cd را به خطر بیندازد و به طور موقت اقدامات را مختل کند",
+        "en": "github rushes to fix flaw that could compromise ci cd workflows temporarily disrupting actions"
+      },
+      "published_at": "2026-12-31 11:54:01 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "b52e006d345c8b1c8cc99194ce198503e910011e5381f79fec00fd3698498bd6",
+        "en": "8316e142267b1aef5e8a32ea64e0be894b6f9e66734949ba5facc68a98a27851"
+      },
+      "titles": {
+        "fa": "گورستان هوش مصنوعی فهرستی از پروژه ها و استارت آپ هایی که موفق نشدند",
+        "en": "the ai graveyard a running list of projects and startups that didn t make it"
+      },
+      "published_at": "2026-12-31 18:30:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "5373f6b046923c151d4dfebb81d0676382c1a814807064207e4dc5b210a6bad6",
+        "en": "5007232677bec2851eaf98cde65003e2f255c5971f86b1b88134829c5ac43183"
+      },
+      "titles": {
+        "fa": "آمادگی جایگاه های سوخت خراسان جنوبی برای استقبال از زائران مزار سردار دلها",
+        "en": "south khorasan fuel stations are ready to welcome pilgrims to sardar delha s tomb"
+      },
+      "published_at": "2027-01-01 04:52:38 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "5bb642c997ec5d018885f11dd2c87d976fca5d3152d5892d1d925899f5ebb9f5",
+        "en": "e34bf340ea01a53745dd485b0eb2e20eeb4528c750a612363d5ab471c680ee59"
+      },
+      "titles": {
+        "fa": "anthropic حملات سایبری ناموفق را در بحبوحه نقض هوش مصنوعی گوگل تایید کرد",
+        "en": "anthropic confirms failed cyberattacks amid google ai breach"
+      },
+      "published_at": "2026-12-31 16:14:11 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "1da8d38b5bba0b14036cfe833654c8cba4623c14bc0b5b58b2304bdb12cc3162",
+        "en": "b1cbee66bb4e4b688356606ecbeab46f670419f8a40f57152e65d0f4e5a0a2cf"
+      },
+      "titles": {
+        "fa": "گزارش های soc 1 2 و 3 پاییز 2026 اکنون با 188 سرویس در محدوده در دسترس هستند",
+        "en": "fall 2026 soc 1 2 and 3 reports are now available with 188 services in scope"
+      },
+      "published_at": "2026-12-22 18:52:55 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "6351e488c308af3fbe090cf49be42ac3d367c6af0388bd8cb70bc7662575cd19",
+        "en": "235f592948ff33610ca3ab26fb5d18d70f0c037f3f1ce124206e90c2e80d0f3e"
+      },
+      "titles": {
+        "fa": "داخل معماری جدید پشت aws continuum برای تست نفوذ",
+        "en": "inside the new architecture behind aws continuum for penetration testing"
+      },
+      "published_at": "2026-12-22 21:01:44 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "18f27e82d3ba979b4d07570bd21af596660cd2537585c49b492dc9a78a2dad6a",
+        "en": "f47f803a234a68eabb6c658babe33df0358570ef1864ce3480bb972c6536d16f"
+      },
+      "titles": {
+        "fa": "اطلاعات تهدید مایکروسافت",
+        "en": "microsoft threat intelligence"
+      },
+      "published_at": "2026-12-23 22:22:29 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "e83d5d39deddade3f4ab55d928979be79823bd06e5baf9114db90978b253b930",
+        "en": "94f57be42efd33c3e5877049fe62f7c80e7a03c3bcdff3b78bc1f4b5ef806036"
+      },
+      "titles": {
+        "fa": "تبدیل اطلاعات تهدید به عمل تقویت دفاع در برابر حملات نوظهور مبتنی بر هوش مصنوعی",
+        "en": "turning threat intelligence into action strengthening defenses against emerging ai powered attacks"
+      },
+      "published_at": "2026-12-30 21:00:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "dd048997b002927ccb5dac4333b7aa79d6226960820d6f07a15432a1a414662f",
+        "en": "eec77eed99e7aae401f924e4b44202fe9685dcb7dc49ac288f05edab3e55ad40"
+      },
+      "titles": {
+        "fa": "معماری مجدد dns github ایجاد یک پشته ساده تر و انعطاف پذیرتر",
+        "en": "re architecting github s dns building a simpler more resilient stack"
+      },
+      "published_at": "2026-12-28 16:00:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "49a0b7d921bc043c2c4a0bbcd826f6188f46e66a9f87b3e95704ffc1c5f03715",
+        "en": "2bb33a0e5ea24baeed37a2e527b964bc59ceb963371935b4f9211b2712c309a8"
+      },
+      "titles": {
+        "fa": "عوامل برنامه نویسی اتوماسیون و git زیر سرپوش پست های برتر وبلاگ 2026",
+        "en": "coding agents automation and git under the hood top blog posts of 2026"
+      },
+      "published_at": "2026-12-30 16:00:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "792f31a5ebe11ced81d0021baa5c468f5e0f8877b9b099cb9ebae2815748d14f",
+        "en": "0ed455f04ca3fef49d95817b2b0126662812085bc21250c23b21f5f4e5abb7ea"
+      },
+      "titles": {
+        "fa": "تقویت امنیت از طریق نوسازی",
+        "en": "strengthening security through modernization"
+      },
+      "published_at": "2026-12-18 17:00:25 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "c72a7c99915275bb808f10bdfa5885aba3985324572258234dd637d2315eede9",
+        "en": "4f976ae04ca68239d3fe2288f2e653e70f6106b50bff50f75a6a618213c258d9"
+      },
+      "titles": {
+        "fa": "چگونه محافظت در برابر سیل udp را برای cloudflare realtime ساختیم",
+        "en": "how we built udp flood protection for cloudflare realtime"
+      },
+      "published_at": "2026-12-22 18:28:16 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "e23eacf5b9e85a493595cb002da554fcc3223917998acada5fa1992e34a1f0d8",
+        "en": "834a02536cadacd2282e64b87052b39f6e7f0fe40f64228555f427d741fedfc6"
+      },
+      "titles": {
+        "fa": "فراتر از از پیش پر کردن رمزگشایی مقیاس بندی llm های چندوجهی با وزن باز با تفکیک tepd",
+        "en": "beyond prefill decode scaling open weight multimodal llms with tepd disaggregation"
+      },
+      "published_at": "2026-12-23 20:11:04 UTC"
     }
   ]
 }
