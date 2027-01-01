@@ -104,7 +104,7 @@ class FeedParsingTests(unittest.TestCase):
                 return False
 
             def read(self):
-                return '[[["در 2027، 3 اختلال رخ داد","source",null,null,10]],null,"en"]'.encode()
+                return '[[["در QZXNUMTOKENAXZQ، QZXNUMTOKENBXZQ اختلال رخ داد","source",null,null,10]],null,"en"]'.encode()
 
         with patch(
             "newsbot.__main__.urllib.request.urlopen",
@@ -115,8 +115,9 @@ class FeedParsingTests(unittest.TestCase):
                 "در 2027، 3 اختلال رخ داد",
             )
         self.assertIn("translate.googleapis.com", urlopen.call_args.args[0].full_url)
+        self.assertIn("sl=en", urlopen.call_args.args[0].full_url)
 
-    def test_google_translation_rejects_changed_numbers(self):
+    def test_google_translation_rejects_changed_numeric_placeholders(self):
         class Response:
             def __enter__(self):
                 return self
@@ -125,13 +126,13 @@ class FeedParsingTests(unittest.TestCase):
                 return False
 
             def read(self):
-                return '[[["در 2028، 4 اختلال رخ داد","source",null,null,10]],null,"en"]'.encode()
+                return '[[["در QZXNUMTOKENAXZQ، 4 اختلال رخ داد","source",null,null,10]],null,"en"]'.encode()
 
         with patch(
             "newsbot.__main__.urllib.request.urlopen",
             return_value=Response(),
         ):
-            with self.assertRaisesRegex(RuntimeError, "changed numeric details"):
+            with self.assertRaisesRegex(RuntimeError, "changed numeric placeholders"):
                 translate_text("2027 saw 3 outages", "fa")
 
     def test_topic_classifier_covers_cloud_ai_and_connectivity(self):
@@ -270,7 +271,7 @@ class DeliveryTests(unittest.TestCase):
         with (
             patch.dict(os.environ, {"NEWSBOT_DRY_RUN": "true"}, clear=True),
             patch("newsbot.__main__.load_json", side_effect=[CONFIG, {}]),
-            patch("newsbot.__main__.process_feeds", return_value=0),
+            patch("newsbot.__main__.process_feeds", return_value=3),
             patch("newsbot.__main__.save_state") as save_state_mock,
         ):
             self.assertEqual(main(), 0)

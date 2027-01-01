@@ -406,6 +406,16 @@ def _digit_tokens(value):
     return Counter(re.findall(r"\d+(?:[.,:/-]\d+)*", normalized))
 
 
+def _alpha_index(index):
+    label = ""
+    while True:
+        index, remainder = divmod(index, 26)
+        label = chr(ord("A") + remainder) + label
+        if index == 0:
+            return label
+        index -= 1
+
+
 def translate_text(value, target_language):
     if target_language not in {"fa", "en"}:
         raise ValueError("Google Translate target must be 'fa' or 'en'.")
@@ -413,13 +423,25 @@ def translate_text(value, target_language):
     if not value or len(value) > 2000:
         raise ValueError("Translation input must contain 1-2000 plain-text characters.")
 
+    number_tokens = []
+
+    def protect_number(match):
+        token = f"QZXNUMTOKEN{_alpha_index(len(number_tokens))}XZQ"
+        number_tokens.append((token, match.group(0)))
+        return token
+
+    protected_value = re.sub(
+        r"\d+(?:[.,:/-]\d+)*",
+        protect_number,
+        value,
+    )
     query = urllib.parse.urlencode(
         {
             "client": "gtx",
-            "sl": "auto",
+            "sl": _language(value) or "auto",
             "tl": target_language,
             "dt": "t",
-            "q": value,
+            "q": protected_value,
         }
     )
     request = urllib.request.Request(
@@ -442,6 +464,10 @@ def translate_text(value, target_language):
         ).strip()
     except (IndexError, TypeError) as error:
         raise RuntimeError("Google Translate returned an unsupported response.") from error
+    for token, original_number in number_tokens:
+        if translated.count(token) != 1:
+            raise RuntimeError("Google Translate changed numeric placeholders; report withheld.")
+        translated = translated.replace(token, original_number)
     if not translated or _PROMOTIONAL_RE.search(translated):
         raise RuntimeError("Google Translate returned empty or non-news content.")
     if _language(translated) != target_language:
@@ -1270,7 +1296,7 @@ def main():
         logger.info("Dry run complete; delivery state was not changed.")
     else:
         save_state(STATE_PATH, state)
-    return 1 if errors else 0
+    return 0 if dry_run else 1 if errors else 0
 
 
 if __name__ == "__main__":
