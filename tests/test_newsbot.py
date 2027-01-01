@@ -311,6 +311,47 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(main(), 0)
         save_state_mock.assert_not_called()
 
+    def test_source_errors_do_not_fail_live_action(self):
+        with (
+            patch.dict(
+                os.environ,
+                {
+                    "TELEGRAM_BOT_TOKEN": "test-token",
+                    "TELEGRAM_CHAT_ID": "@news",
+                },
+                clear=True,
+            ),
+            patch("newsbot.__main__.load_json", side_effect=[CONFIG, {}]),
+            patch("newsbot.__main__.process_feeds", return_value=3),
+            patch("newsbot.__main__.save_state"),
+        ):
+            self.assertEqual(main(), 0)
+
+    def test_telegram_delivery_error_fails_live_action(self):
+        def run_cycle(_config, _state, _fetch_feed, publish, _fetch_article):
+            with self.assertRaisesRegex(RuntimeError, "Telegram unavailable"):
+                publish(RAW_ENTRY)
+            return 1
+
+        with (
+            patch.dict(
+                os.environ,
+                {
+                    "TELEGRAM_BOT_TOKEN": "test-token",
+                    "TELEGRAM_CHAT_ID": "@news",
+                },
+                clear=True,
+            ),
+            patch("newsbot.__main__.load_json", side_effect=[CONFIG, {}]),
+            patch("newsbot.__main__.process_feeds", side_effect=run_cycle),
+            patch(
+                "newsbot.__main__.send_telegram",
+                side_effect=RuntimeError("Telegram unavailable"),
+            ),
+            patch("newsbot.__main__.save_state"),
+        ):
+            self.assertEqual(main(), 1)
+
     def test_only_successfully_published_items_are_marked_seen(self):
         entries = [
             {**RAW_ENTRY, "id": "new", "title": "خبر تازه | New internet news"},

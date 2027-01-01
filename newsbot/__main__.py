@@ -1281,6 +1281,7 @@ def main():
         STATE_PATH,
         {"seen_by_feed": {}, "initialized_feeds": {}, "seen_events": []},
     )
+    delivery_errors = []
 
     def publish(entry):
         if dry_run:
@@ -1290,9 +1291,13 @@ def main():
                 entry["source"],
             )
             return
-        send_telegram(token, chat_id, entry)
+        try:
+            send_telegram(token, chat_id, entry)
+        except Exception:
+            delivery_errors.append(entry)
+            raise
 
-    errors = process_feeds(
+    process_feeds(
         config,
         state,
         fetch_feed,
@@ -1303,7 +1308,7 @@ def main():
         logger.info("Dry run complete; delivery state was not changed.")
     else:
         save_state(STATE_PATH, state)
-    return 0 if dry_run else 1 if errors else 0
+    return 1 if delivery_errors else 0
 
 
 if __name__ == "__main__":
