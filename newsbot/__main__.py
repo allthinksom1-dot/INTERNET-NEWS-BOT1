@@ -406,16 +406,6 @@ def _digit_tokens(value):
     return Counter(re.findall(r"\d+(?:[.,:/-]\d+)*", normalized))
 
 
-def _alpha_index(index):
-    label = ""
-    while True:
-        index, remainder = divmod(index, 26)
-        label = chr(ord("A") + remainder) + label
-        if index == 0:
-            return label
-        index -= 1
-
-
 def translate_text(value, target_language):
     if target_language not in {"fa", "en"}:
         raise ValueError("Google Translate target must be 'fa' or 'en'.")
@@ -426,7 +416,7 @@ def translate_text(value, target_language):
     number_tokens = []
 
     def protect_number(match):
-        token = f"QZXNUMTOKEN{_alpha_index(len(number_tokens))}XZQ"
+        token = f"{{{len(number_tokens)}}}"
         number_tokens.append((token, match.group(0)))
         return token
 

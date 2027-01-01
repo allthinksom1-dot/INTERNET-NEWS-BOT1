@@ -104,7 +104,7 @@ class FeedParsingTests(unittest.TestCase):
                 return False
 
             def read(self):
-                return '[[["در QZXNUMTOKENAXZQ، QZXNUMTOKENBXZQ اختلال رخ داد","source",null,null,10]],null,"en"]'.encode()
+                return '[[["در {0}، {1} اختلال رخ داد","source",null,null,10]],null,"en"]'.encode()
 
         with patch(
             "newsbot.__main__.urllib.request.urlopen",
@@ -126,7 +126,7 @@ class FeedParsingTests(unittest.TestCase):
                 return False
 
             def read(self):
-                return '[[["در QZXNUMTOKENAXZQ، 4 اختلال رخ داد","source",null,null,10]],null,"en"]'.encode()
+                return '[[["در {0}، 4 اختلال رخ داد","source",null,null,10]],null,"en"]'.encode()
 
         with patch(
             "newsbot.__main__.urllib.request.urlopen",
