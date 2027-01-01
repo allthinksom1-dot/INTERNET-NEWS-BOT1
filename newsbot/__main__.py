@@ -37,6 +37,9 @@ GOOGLE_TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"
 GOOGLE_TRANSLATE_MIN_INTERVAL = 1.0
 _google_translate_lock = threading.Lock()
 _last_google_translate_request = 0.0
+TELEGRAM_MIN_INTERVAL = 3.1
+_telegram_send_lock = threading.Lock()
+_last_telegram_request = 0.0
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -413,7 +416,7 @@ def _digit_tokens(value):
 
 def _retry_after_seconds(value, attempt):
     delay = None
-    if value:
+    if value is not None and value != "":
         try:
             delay = float(value)
         except ValueError:
@@ -428,7 +431,7 @@ def _retry_after_seconds(value, attempt):
                 pass
     if delay is None:
         delay = 2**attempt
-    return min(30, max(0, delay))
+    return max(0, delay)
 
 
 def translate_text(value, target_language):
@@ -822,7 +825,16 @@ def format_message(entry):
     return message
 
 
+def _telegram_retry_after(result, headers, attempt):
+    retry_after = result.get("parameters", {}).get("retry_after")
+    if retry_after is None and headers:
+        retry_after = headers.get("Retry-After")
+    return _retry_after_seconds(retry_after, attempt)
+
+
 def send_telegram(token, chat_id, entry):
+    global _last_telegram_request
+
     endpoint = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = json.dumps(
         {
@@ -837,14 +849,47 @@ def send_telegram(token, chat_id, entry):
         headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
         method="POST",
     )
-    try:
-        with urllib.request.urlopen(request, timeout=20) as response:
-            result = json.loads(response.read())
-    except urllib.error.HTTPError as error:
-        detail = error.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Telegram API returned HTTP {error.code}: {detail}") from error
-    if not result.get("ok"):
-        raise RuntimeError(f"Telegram API rejected the message: {result}")
+    with _telegram_send_lock:
+        for attempt in range(3):
+            now = time.monotonic()
+            delay = TELEGRAM_MIN_INTERVAL - (now - _last_telegram_request)
+            if delay > 0:
+                time.sleep(delay)
+                now = time.monotonic()
+            _last_telegram_request = now
+            try:
+                with urllib.request.urlopen(request, timeout=20) as response:
+                    result = json.loads(response.read())
+            except urllib.error.HTTPError as error:
+                detail = error.read().decode("utf-8", errors="replace")
+                try:
+                    error_result = json.loads(detail)
+                except json.JSONDecodeError:
+                    error_result = {}
+                if error.code == 429 and attempt < 2:
+                    retry_after = _telegram_retry_after(
+                        error_result, error.headers, attempt
+                    )
+                    if retry_after > 120:
+                        raise RuntimeError(
+                            "Telegram rate limit exceeds the retry window."
+                        ) from error
+                    time.sleep(retry_after)
+                    continue
+                raise RuntimeError(
+                    f"Telegram API returned HTTP {error.code}: {detail}"
+                ) from error
+            if result.get("ok"):
+                return
+            if result.get("error_code") == 429 and attempt < 2:
+                retry_after = _telegram_retry_after(result, None, attempt)
+                if retry_after > 120:
+                    raise RuntimeError(
+                        "Telegram rate limit exceeds the retry window."
+                    )
+                time.sleep(retry_after)
+                continue
+            raise RuntimeError(f"Telegram API rejected the message: {result}")
 
 
 def load_json(path, default):
