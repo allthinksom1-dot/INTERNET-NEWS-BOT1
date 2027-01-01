@@ -5,9 +5,7 @@
 ## راه‌اندازی
 
 1. در تلگرام با [@BotFather](https://t.me/BotFather) یک ربات بسازید و آن را به کانال مقصد اضافه کنید؛ ربات باید اجازهٔ انتشار پیام داشته باشد.
-2. در **Settings → Secrets and variables → Actions** این دو Repository secret را اضافه کنید:
-   - `TELEGRAM_BOT_TOKEN`: توکن ربات تلگرام
-   - `TELEGRAM_CHAT_ID`: شناسهٔ کانال یا گفت‌وگوی مقصد (برای کانال عمومی می‌تواند `@channel_name` باشد)
+2. در **Settings → Secrets and variables → Actions**، Repository secret با نام `TELEGRAM_BOT_TOKEN` بسازید و توکن BotFather را در آن قرار دهید. مقصد فعلی کانال عمومی `@INewsFA` در گردش‌کار تنظیم شده است.
 3. فیدهای موردنظر را در `config/feeds.json` ویرایش کنید. پیکربندی اولیه شامل BBC فارسی و رادیو فردا است؛ برای هر منبع یک `name` و نشانی RSS معتبر قرار دهید.
 4. از **Actions** گردش‌کار `Publish RSS news to Telegram` را فعال کنید. اجرای دستی نیز از دکمهٔ **Run workflow** ممکن است.
 
