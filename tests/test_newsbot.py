@@ -1,4 +1,6 @@
+import datetime as dt
 import json
+import os
 import tempfile
 import unittest
 from email.message import Message
@@ -8,10 +10,12 @@ from unittest.mock import patch
 from newsbot.__main__ import (
     fetch_article,
     format_message,
+    main,
     parse_feed,
     prepare_entry,
     process_feeds,
     save_state,
+    translate_text,
 )
 
 
@@ -70,14 +74,95 @@ class FeedParsingTests(unittest.TestCase):
         self.assertEqual(entry["link"], "https://example.com/atom")
         self.assertEqual(entry["published"], "2027-01-01T03:30:00Z")
 
-    def test_rejects_single_language_and_promotional_content(self):
+    def test_translates_single_language_content_and_rejects_promotional_content(self):
         single_language = {**RAW_ENTRY, "description": ENGLISH_BODY}
-        self.assertIsNone(prepare_entry(single_language, FEED))
+
+        def translate(value, language):
+            title, body = value.split("\n\n", maxsplit=1)
+            return f"ترجمه {language}: {title}\n\nترجمه {language}: {body}"
+
+        translated = prepare_entry(
+            single_language,
+            FEED,
+            translator=translate,
+        )
+        self.assertEqual(translated["title_en"], "Internet disruptions reported in several provinces")
+        self.assertTrue(translated["title_fa"].startswith("ترجمه fa:"))
+        self.assertTrue(translated["body_fa"].startswith("ترجمه fa:"))
         promotional = {
             **RAW_ENTRY,
             "description": RAW_ENTRY["description"] + "<p>Subscribe now.</p>",
         }
         self.assertIsNone(prepare_entry(promotional, FEED))
+
+    def test_google_translation_preserves_numeric_facts(self):
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return False
+
+            def read(self):
+                return '[[["در 2027، 3 اختلال رخ داد","source",null,null,10]],null,"en"]'.encode()
+
+        with patch(
+            "newsbot.__main__.urllib.request.urlopen",
+            return_value=Response(),
+        ) as urlopen:
+            self.assertEqual(
+                translate_text("2027 saw 3 outages", "fa"),
+                "در 2027، 3 اختلال رخ داد",
+            )
+        self.assertIn("translate.googleapis.com", urlopen.call_args.args[0].full_url)
+
+    def test_google_translation_rejects_changed_numbers(self):
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return False
+
+            def read(self):
+                return '[[["در 2028، 4 اختلال رخ داد","source",null,null,10]],null,"en"]'.encode()
+
+        with patch(
+            "newsbot.__main__.urllib.request.urlopen",
+            return_value=Response(),
+        ):
+            with self.assertRaisesRegex(RuntimeError, "changed numeric details"):
+                translate_text("2027 saw 3 outages", "fa")
+
+    def test_topic_classifier_covers_cloud_ai_and_connectivity(self):
+        cloud_story = prepare_entry(
+            {
+                **RAW_ENTRY,
+                "title": "Cloudflare DNS service change | Cloudflare DNS service change",
+            },
+            FEED,
+            translator=lambda value, language: f"{language}: {value}",
+        )
+        ai_story = prepare_entry(
+            {
+                **RAW_ENTRY,
+                "title": "خبر هوش مصنوعی | Internet AI technology report",
+            },
+            FEED,
+        )
+        self.assertIn("cloud", cloud_story["categories"])
+        self.assertIn("ai", ai_story["categories"])
+
+    def test_configured_sources_are_unique_https_urls(self):
+        path = Path(__file__).resolve().parents[1] / "config" / "feeds.json"
+        config = json.loads(path.read_text(encoding="utf-8"))
+        urls = [feed["url"] for feed in config["feeds"]]
+        self.assertEqual(len(urls), len(set(urls)))
+        self.assertGreaterEqual(len(urls), 25)
+        self.assertTrue(all(url.startswith("https://") for url in urls))
+        self.assertTrue(
+            any(feed.get("official") and "Status" in feed["name"] for feed in config["feeds"])
+        )
 
     def test_message_is_bilingual_complete_and_contains_no_urls(self):
         entry = prepare_entry(RAW_ENTRY, FEED)
@@ -164,10 +249,47 @@ class FeedParsingTests(unittest.TestCase):
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_official_source_uses_confirmed_status(self):
+        official_feed = {**FEED, "official": True}
+        state = {
+            "seen_by_feed": {},
+            "initialized_feeds": {FEED["url"]: True},
+        }
+        sent = []
+        process_feeds(
+            {**CONFIG, "feeds": [official_feed]},
+            state,
+            lambda *_: [RAW_ENTRY],
+            sent.append,
+        )
+        self.assertEqual(len(sent), 1)
+        self.assertEqual(sent[0]["status_fa"], "تأییدشده")
+        self.assertEqual(sent[0]["status_en"], "Confirmed")
+
+    def test_dry_run_requires_no_telegram_secrets_and_does_not_save_state(self):
+        with (
+            patch.dict(os.environ, {"NEWSBOT_DRY_RUN": "true"}, clear=True),
+            patch("newsbot.__main__.load_json", side_effect=[CONFIG, {}]),
+            patch("newsbot.__main__.process_feeds", return_value=0),
+            patch("newsbot.__main__.save_state") as save_state_mock,
+        ):
+            self.assertEqual(main(), 0)
+        save_state_mock.assert_not_called()
+
     def test_only_successfully_published_items_are_marked_seen(self):
         entries = [
             {**RAW_ENTRY, "id": "new", "title": "خبر تازه | New internet news"},
-            {**RAW_ENTRY, "id": "old", "title": "خبر قبلی | Previous internet news"},
+            {
+                **RAW_ENTRY,
+                "id": "old",
+                "title": "خبر قبلی | Previous internet router outage",
+                "description": (
+                    "<p>وزارت ارتباطات وضعیت روترهای یک شبکه را بررسی می‌کند. "
+                    "بررسی فنی مسیرهای ارتباطی ادامه دارد. نتیجه بعداً اعلام می‌شود.</p>"
+                    "<p>Engineers inspect a separate router issue. "
+                    "Network paths are being checked. Further updates will follow.</p>"
+                ),
+            },
         ]
         published = []
         state = {"seen_by_feed": {}}
@@ -250,6 +372,90 @@ class DeliveryTests(unittest.TestCase):
             sent.append,
         )
         self.assertEqual(len(sent), 1)
+
+    def test_urgent_iran_report_is_clearly_marked_under_investigation(self):
+        entry = {
+            **RAW_ENTRY,
+            "id": "iran-outage",
+            "title": "اختلال اینترنت ایران | Internet outage reported in Iran",
+        }
+        state = {"seen_by_feed": {}, "initialized_feeds": {FEED["url"]: True}}
+        sent = []
+        process_feeds(CONFIG, state, lambda *_: [entry], sent.append)
+        self.assertEqual(len(sent), 1)
+        self.assertEqual(sent[0]["status_fa"], "در حال بررسی")
+        self.assertEqual(sent[0]["status_en"], "Under investigation")
+
+    def test_sensitive_single_source_report_is_withheld_until_corroborated(self):
+        sensitive_entry = {
+            **RAW_ENTRY,
+            "id": "sensitive",
+            "title": "نشت داده و سرقت اطلاعات | Data breach and stolen information",
+            "description": (
+                "<p>یک گزارش می‌گوید داده‌های کاربران در رخداد امنیتی افشا شده‌اند. "
+                "جزئیات فنی رخداد هنوز منتشر نشده است. بررسی مستقل ادامه دارد.</p>"
+                "<p>A report says user records were exposed during a security incident. "
+                "Technical details have not been released. Independent review is ongoing.</p>"
+            ),
+        }
+        state = {"seen_by_feed": {}, "initialized_feeds": {FEED["url"]: True}}
+        sent = []
+        process_feeds(CONFIG, state, lambda *_: [sensitive_entry], sent.append)
+        self.assertEqual(sent, [])
+        self.assertNotIn(sensitive_entry["id"], state["seen_by_feed"][FEED["url"]])
+
+        second_feed = {"name": "Second Source", "url": "https://second.example/rss"}
+        config = {**CONFIG, "feeds": [FEED, second_feed]}
+        second_item = {
+            **sensitive_entry,
+            "id": "sensitive-second",
+            "feed_name": "Second Source",
+        }
+        state = {
+            "seen_by_feed": {},
+            "initialized_feeds": {
+                FEED["url"]: True,
+                second_feed["url"]: True,
+            },
+        }
+        sent = []
+        process_feeds(
+            config,
+            state,
+            lambda url, _name: [
+                sensitive_entry if url == FEED["url"] else second_item
+            ],
+            sent.append,
+        )
+        self.assertEqual(len(sent), 1)
+        self.assertEqual(sent[0]["status_en"], "Reported")
+        self.assertIn("Second Source", sent[0]["source"])
+
+    def test_translation_failure_does_not_mark_source_seen(self):
+        single_language = {**RAW_ENTRY, "description": ENGLISH_BODY}
+        state = {"seen_by_feed": {}, "initialized_feeds": {FEED["url"]: True}}
+        errors = process_feeds(
+            CONFIG,
+            state,
+            lambda *_: [single_language],
+            lambda _entry: self.fail("must not publish"),
+            translate=lambda *_: (_ for _ in ()).throw(RuntimeError("rate limited")),
+        )
+        self.assertEqual(errors, 1)
+        self.assertNotIn(single_language["id"], state["seen_by_feed"][FEED["url"]])
+
+    def test_stale_news_is_not_published(self):
+        stale = {
+            **RAW_ENTRY,
+            "published": (
+                dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30)
+            ).strftime("%a, %d %b %Y %H:%M:%S +0000"),
+        }
+        state = {"seen_by_feed": {}, "initialized_feeds": {FEED["url"]: True}}
+        sent = []
+        process_feeds(CONFIG, state, lambda *_: [stale], sent.append)
+        self.assertEqual(sent, [])
+        self.assertIn(stale["id"], state["seen_by_feed"][FEED["url"]])
 
     def test_feed_error_does_not_stop_other_sources(self):
         second_feed = {"name": "Second Source", "url": "https://second.example/rss"}
