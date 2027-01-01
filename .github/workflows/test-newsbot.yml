@@ -1,0 +1,33 @@
+name: Test news bot
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: news-bot-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate source and feed configuration
+        run: |
+          python -m py_compile newsbot/__main__.py tests/test_newsbot.py
+          python -m json.tool config/feeds.json >/dev/null
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
