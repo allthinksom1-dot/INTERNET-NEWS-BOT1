@@ -3,6 +3,7 @@ import json
 import os
 import tempfile
 import unittest
+import urllib.error
 from email.message import Message
 from pathlib import Path
 from unittest.mock import patch
@@ -97,9 +98,6 @@ class FeedParsingTests(unittest.TestCase):
 
     def test_google_translation_preserves_numeric_facts(self):
         class Response:
-            def __init__(self, translation):
-                self.translation = translation
-
             def __enter__(self):
                 return self
 
@@ -107,32 +105,22 @@ class FeedParsingTests(unittest.TestCase):
                 return False
 
             def read(self):
-                return f'[[["{self.translation}","source",null,null,10]],null,"en"]'.encode()
+                return '[[["در 2027/01/01، 3 اختلال رخ داد.","source",null,null,10]],null,"en"]'.encode()
 
         with patch(
             "newsbot.__main__.urllib.request.urlopen",
-            side_effect=[Response("در"), Response("قطعی گزارش شد.")],
+            return_value=Response(),
         ) as urlopen:
             self.assertEqual(
-                translate_text("In 2027, 3 outages were reported.", "fa"),
-                "در 2027, 3 قطعی گزارش شد.",
+                translate_text("On 2027-01-01, there were 3 outages.", "fa"),
+                "در 2027/01/01، 3 اختلال رخ داد.",
             )
         self.assertIn("translate.googleapis.com", urlopen.call_args.args[0].full_url)
         self.assertIn("sl=en", urlopen.call_args.args[0].full_url)
-        self.assertEqual(urlopen.call_count, 2)
-        self.assertTrue(
-            all(
-                "2027" not in call.args[0].full_url
-                and "3" not in call.args[0].full_url
-                for call in urlopen.call_args_list
-            )
-        )
+        self.assertEqual(urlopen.call_count, 1)
 
     def test_google_translation_rejects_added_numeric_facts(self):
         class Response:
-            def __init__(self, translation):
-                self.translation = translation
-
             def __enter__(self):
                 return self
 
@@ -140,14 +128,46 @@ class FeedParsingTests(unittest.TestCase):
                 return False
 
             def read(self):
-                return f'[[["{self.translation}","source",null,null,10]],null,"en"]'.encode()
+                return '[[["در 2027، 4 و 3 اختلال رخ داد.","source",null,null,10]],null,"en"]'.encode()
 
         with patch(
             "newsbot.__main__.urllib.request.urlopen",
-            side_effect=[Response("در 4"), Response("قطعی گزارش شد.")],
+            return_value=Response(),
         ):
             with self.assertRaisesRegex(RuntimeError, "changed numeric details"):
-                translate_text("In 2027, 3 outages were reported.", "fa")
+                translate_text("In 2027 there were 3 outages.", "fa")
+
+    def test_google_translation_retries_rate_limits(self):
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return False
+
+            def read(self):
+                return '[[["خدمات ابری","source",null,null,10]],null,"en"]'.encode()
+
+        rate_limited = urllib.error.HTTPError(
+            "https://translate.googleapis.com",
+            429,
+            "Too Many Requests",
+            {"Retry-After": "0"},
+            None,
+        )
+        with (
+            patch(
+                "newsbot.__main__.urllib.request.urlopen",
+                side_effect=[rate_limited, Response()],
+            ) as urlopen,
+            patch("newsbot.__main__.time.sleep") as sleep,
+        ):
+            self.assertEqual(
+                translate_text("Cloud services", "fa"),
+                "خدمات ابری",
+            )
+        self.assertEqual(urlopen.call_count, 2)
+        sleep.assert_called_once_with(0)
 
     def test_topic_classifier_covers_cloud_ai_and_connectivity(self):
         cloud_story = prepare_entry(
