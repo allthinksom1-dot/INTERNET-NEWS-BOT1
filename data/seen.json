@@ -31,7 +31,13 @@
       "7fb17fddbcfb252f704197f814115def6d9cdfaaaa0898d7a35e7de4c05bd884",
       "91684ca17964d4ad7761f7385aa56b06f1a77d0e0d7be24c5b5f3c319394a79b",
       "880a5d2934c95bb7844c4dd9a69637e9766a41dad8f3037fc6be437538f62275",
-      "eecbba22abda2c4d0d02a60b20d73b1bc6187eb7cbd7b48eeca047368bfc3a35"
+      "eecbba22abda2c4d0d02a60b20d73b1bc6187eb7cbd7b48eeca047368bfc3a35",
+      "0e8116c9ed6e3a05ec23faafdd509347db5fec7691c415be7ab0ca92ba0c2430",
+      "36f994cbea6e1d14e5480f817bf164545a6955eb56950f72840b48ab6e1832d5",
+      "4abb45c236d59dafddf82bcaa532bcc14d955df47d96697babc4ccc451302ae7",
+      "97f042fc380e5ddea73c3d54ca23db4d8020c0b45938385bf915a55d9138c829",
+      "e34fa4026ea7bd37220e0fa42500da87cfad386b68d03f0bb4e7fec8c88015a4",
+      "7c0363b3c0f5af14d52e2bf46a1b83437df452e84ee659b32f272ccfc88db2c1"
     ],
     "https://www.radiofarda.com/api/zrqiteuuir?format=xml": [],
     "https://www.zoomit.ir/feed/": [
@@ -339,7 +345,15 @@
       "e5b4708c073ce7b031208b207fa76838368baf6ccab55f9e446f8d23d2977909",
       "1ca0d3b9ba1bfd12443a08bbe16bc83dc5237b88a805f804c5cacde64dd8f6fc",
       "0ba9b9c033b84678c7d20371d8c80abf6d023e9a618e61f30f4e8d328dd381bb",
-      "fb89c9085ffa9986de80b02c0b0369b8079be2a3a55408bc1ee601d53f622ac8"
+      "fb89c9085ffa9986de80b02c0b0369b8079be2a3a55408bc1ee601d53f622ac8",
+      "8993b6db0f25c0033fbdf1911b45b1deac1974e7f1e98f73393295a6526b8c05",
+      "4c44d2fe2b9fe9abcf88d965de01a8648ba21b57d27fc0eaa6b7afaad47f0364",
+      "9b67999ca868a19f6f4c4d57673c56a3e856c01caea352933a86d5fedf9ff49b",
+      "cd79f357a7efa8edd1f130fc604c5f671b18c796adb9ed1e135be770ef4e350c",
+      "5a640060561fb930af3bba52b0609d46cee64c9d5d0019d5696ef7170c217995",
+      "be9c80dc73f393fc3fded9e853263d271993b608938ebc71c1fcf2b770a9463a",
+      "1f0a5f4e415f97b848252da4348c2b75c031d8947846445b44adec144ffdc9a9",
+      "be424f3a6c06c0ea8b6940165c89fa3d9e8dba60f014a5e4e9cb29d819f21354"
     ],
     "https://digiato.com/feed": [
       "a28cf18c87f35a7db70e772a2c19dcf3c83d78c9d75d5125ef0166e465b11b85",
@@ -352,7 +366,9 @@
       "fb492c9225acc58708f0de8fda969bd82d9293d9f42a34a5c5e61ccb334dd42c",
       "67852af73956d0380bdb9f5c609fb0c4803eafbfbb4607cc59e227afcd84e364",
       "40c4170e2d9694932ab7e40312055442602a2eca6d824cee2b963ad6ebdd655c",
-      "b006df9c2098e65ba79e84d659dfdd56be110e72f8fef2ce4bcbfe1ba8439164"
+      "b006df9c2098e65ba79e84d659dfdd56be110e72f8fef2ce4bcbfe1ba8439164",
+      "905e6b54837827db5efaf95879584dcd96954ec0a74b8d889e21df26da5a9c85",
+      "2f987a37c3837c1c253e0e370f49c89ccca4a4e571dbc6fb6651bbdf6d054e71"
     ],
     "https://peivast.com/feed": [
       "c565b0d495931f034bd1162a36b0ae3f370595f10c1e98624527a1513a091f50",
@@ -364,7 +380,8 @@
       "f8f4cb1397de3e44c2a7e7f0d5d28f3077a304115a2c963af3d26db8750d08a5",
       "eee308c8d7091a23262460b9af1dc00406efb44e90292ed6babd7fe2ec271120",
       "2bc18d3e057e4b9cd44890ff17b865e61477c28e50f46619f50cf259d4016372",
-      "b43e109a643adb75f484772a9d6515746a856a16a59a8e983c4eba9ba727b3a8"
+      "b43e109a643adb75f484772a9d6515746a856a16a59a8e983c4eba9ba727b3a8",
+      "fdeccc6ac43e5c3a61dd808183035ee7ef5384825767c426cd6b9709180e7e98"
     ],
     "https://www.citna.ir/rss": [
       "32c3c69a0092bc89f912ef3380160e27554da50810ce55e276637e60486994df",
@@ -385,7 +402,8 @@
       "14598258eb68819c075b0d5949ccbb03bd1663aaafe23559e913b141c1c3e4ea",
       "52a9bcca01a053cc36df692bb573017fd9e0cc9d6b19a816c83bfc11c867ceca",
       "31ac7d03e6466011dec5d1503ab183486d984d212f19cb1d7a39c39eb4b1a713",
-      "8b6dd4ac56aab28705f71e1598bececa8dce316ef852262c2b44bd2c90ba95a9"
+      "8b6dd4ac56aab28705f71e1598bececa8dce316ef852262c2b44bd2c90ba95a9",
+      "b1b3db97e7187a6c4bef48f572c98be06c3700520191d9427531b1eac65ebccf"
     ],
     "https://www.isna.ir/rss": [
       "599a810b01ab219e507a926bff00534912c4c5e8c79ba2f7ec9efd6dd52fc941",
@@ -429,7 +447,9 @@
       "a1836a92894e7d1d560038daf5015d024f155d0de31662ad5812be94c9d359ce",
       "11562554b64686e8122642c8d0af70a0220d8a978b9c12ecc89b5e786e6c7ff9",
       "ab9b87b3a2524cdf1466e380f4bdf27ad1e664aeb6e844710f5e8a9b08f61979",
-      "3bcbf0b5d55b99f054d9d68fe744994cc3e57494f3f6ec768453272bd3e5f9f2"
+      "3bcbf0b5d55b99f054d9d68fe744994cc3e57494f3f6ec768453272bd3e5f9f2",
+      "011ef1576161fb5ecc64f764c7489ebe7627273bf2bb2021c0d285a217b5f012",
+      "f9efa42161f5cf864d6e02991fa270b8705c72fecc211a06939385df7cdf4077"
     ],
     "https://www.irna.ir/rss": [
       "26b7b2bd634b9a1a61da9c75c1117d14bed1f2c70d9af5e23d9f7ccdfd1b3c8f",
@@ -496,7 +516,12 @@
       "6fc7dd6d5c3701ffe3abee1bb7d37098237d9a363b4020e3a85cccc370afe25c",
       "0d3de519db39d72f37da531c439399ffce13daa60cadfad0fdbfce6409bf78b4",
       "e34cb6724ad89169b0b1268ab1585e9e39ae7f9fc6c208b9e9909cd5727978b5",
-      "adbb587a53228eb2280ab6396b8914af96b83cff1cbbb1d4f69ac3aa337a5dd0"
+      "adbb587a53228eb2280ab6396b8914af96b83cff1cbbb1d4f69ac3aa337a5dd0",
+      "682f4eba6ab8664b16c31c5c1e8f6f79cc4f064b4a674237cb8ecc4f3b63b41c",
+      "45752486d9212eba584c89b1efcaac4cb6f23c37c6f017a7cf32273e2fbc8478",
+      "f14a279bbb60296bb2bf7d4a4b706475592c6408e35be9d59050afe0c80a6c2e",
+      "c0618782a776badc0a644363e4d5b1934f344206d39a339489cf9b9b7a588d89",
+      "f5aab990e0f3a58ba1d41a8aacd8c0aaf36c6ecca22ab385aa4ee3fc002492b7"
     ],
     "https://feeds.bbci.co.uk/news/technology/rss.xml": [
       "3614458c64208efc6c6c26dd50631c649e6c0e961be4717eb3ad99dfa6497ac9",
@@ -1139,7 +1164,8 @@
       "36dd9f3966da667dfdb9f69c824cc2493b614d427c416704a1d578fda43643b6",
       "416796d16cdd144e4d6078b3c685b15dc9d04e7cf2203b57b692c7e0eb00a8bc",
       "6e4dec429b9dfea5da173e721963d07bb51aaf733e443b5121310cc0e21effb6",
-      "25a5388d64dc0a1a2a4b170436581d89531977de9ed9a5cde24a286608769f6b"
+      "25a5388d64dc0a1a2a4b170436581d89531977de9ed9a5cde24a286608769f6b",
+      "bb536678b04ea83e73e481d505d439b145fd2fcd262dab8f3fc51a355211537a"
     ],
     "https://aws.amazon.com/blogs/aws/feed/": [
       "6c1f3b58bfd932eb059ca71550b89c7b8458ffe5181db6be63c58fb6fb50ef51",
@@ -1894,6 +1920,149 @@
         "en": "asus graphics dock turns the handheld console into a powerful gaming system"
       },
       "published_at": "2027-01-01 06:22:41 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "f84d3c38c1d8624865f4b8fda031f325b5539103e6983d11a162a0a66343f102",
+        "en": "2ecea3eac505bd585f59cc7b8ea6d0bb9f69cc46774a2d5f70a4fc23074e4d14"
+      },
+      "titles": {
+        "fa": "ثبت اختلال در دسترسی به برخی بازی ها و سرویس های خارجی در سامانه پایش اینترنت ایران",
+        "en": "registration of disruption in access to some foreign games and services in iran s internet monitoring system"
+      },
+      "published_at": "2027-01-01 11:01:19 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "b3da128d235ea7d7f9c2d66f3860006581bf7bc070c3a8320b67cd679686470d",
+        "en": "921b6fc1e866705bec88364a8f99ce082d24a372fc05f6c7e8095cd1e0c9ab28"
+      },
+      "titles": {
+        "fa": "تداوم صدرنشینی استقلال و شاهین بندرعامری در هفته ششم لیگ برتر والیبال بانوان",
+        "en": "esteghlal and shahin bandar amari continue to dominate in the sixth week of the women s volleyball premier league"
+      },
+      "published_at": "2027-01-01 17:40:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "a44cf8f1c2715ce28d2a401970c574d373fcb98d4c5e5321b66e01ec72d347b4",
+        "en": "90cda24cef069d48c49569260bc18fa7266f1462b28dcdd71e965da9298742ae"
+      },
+      "titles": {
+        "fa": "سردار معروفی جبهه مقاومت با راهبردی دقیق در برابر دشمنان ایستاده است",
+        "en": "sardar maroufi the resistance front is standing against the enemies with a precise strategy"
+      },
+      "published_at": "2027-01-01 17:44:16 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "25bbbadc6f979142014c946405fc33e12315c23e40680f14afcf2cec585266c6",
+        "en": "257b6141802f345a4634155de785371daf325ae3b925b693149c966d9fbe726c"
+      },
+      "titles": {
+        "fa": "تاخیر r2 بالا",
+        "en": "elevated r2 latency"
+      },
+      "published_at": "2027-01-01 17:12:57 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "70594ad06f10adcf309a955bf5681bf06071b9ffd0d0b2af5c2e5574a6fbb63d",
+        "en": "bfac5804ca4ee856d119f80642a768585da011bdaa0e098eb2adc26e345d4678"
+      },
+      "titles": {
+        "fa": "مارکو روبیو کیست و چه نقشی در حمله آمریکا به کوبا دارد",
+        "en": "who is marco rubio and what is his role in the us attack on cuba"
+      },
+      "published_at": "2026-12-31 06:06:08 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "9d1ceac26bcbb6d328e00543aa59f7b39248d2760e3f68952828c61e06a5ceb0",
+        "en": "65e477727f54390b60a4efec04fed22723ce068b70d8ccefb4111b67fac21a09"
+      },
+      "titles": {
+        "fa": "راز رنگ های خیره کننده آتش بازی چیست",
+        "en": "what is the secret of the stunning colors of fireworks"
+      },
+      "published_at": "2026-12-31 22:14:14 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "a4f7b57346301ec23acd2755b4bdfcd971e26581c4ac01dd824df1cfde9fefbe",
+        "en": "b50d399a433fce885c0c005181dc925ced09753123238faa4624d56a8f05a0ba"
+      },
+      "titles": {
+        "fa": "پایان جهان چرا بعضی کارشناسان نگران اند و بعضی دیگر نه",
+        "en": "the end of the world why are some experts worried and others not"
+      },
+      "published_at": "2027-01-01 06:57:21 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "7825229d9fedb7ba9331d94e8844c0c90287478130f57b9a52dd07a7e4163fb6",
+        "en": "d0fc889508a2e37adfc5a6e1bffc24122fa21ac8808c17ebc086f3b1e833b510"
+      },
+      "titles": {
+        "fa": "کوچک ترین دوربین سینمایی جهان با قیمت باورنکردنی معرفی شد",
+        "en": "the world s smallest movie camera was introduced at an unbelievable price"
+      },
+      "published_at": "2027-01-01 07:10:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "baa71ac581e27048eb910fab1705d0db75ed8adcb0f3a20b231d7cbedad0ef96",
+        "en": "d89915ba9a7652228328dbd0872d39811f96760fcca8a9e419020c2cc917713f"
+      },
+      "titles": {
+        "fa": "ایجنت های هوش مصنوعی مشتریان جدید صنف طلا هستند",
+        "en": "artificial intelligence agents are the new customers of gold guild"
+      },
+      "published_at": "2027-01-01 07:51:10 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "c7ee13482e28ecf7b3a17314f5551154a714e63a8a641ed7523e9495186eae22",
+        "en": "e59088d12d184a64d45514913b506c27e896ed7d89a8565086e68ccf95f30145"
+      },
+      "titles": {
+        "fa": "از پردازنده قدرتمند نوا لیک تا نمایشگر اولد مشخصات لپ تاپ جدید ایسوس فاش شد",
+        "en": "from the powerful nova lake processor to the old screen the specifications of the new asus laptop have been revealed"
+      },
+      "published_at": "2027-01-01 08:00:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "3273ad79ff03eba0311613aa7011b2dec545eda71de106545b6ca9bda2569511",
+        "en": "b8780d5504461ccf1d2b2d09ceac103104d719a2f2def3cdc51ed30174f6f455"
+      },
+      "titles": {
+        "fa": "هایسنس از اولین مانیتور rgb mini led خود با تکنولوژی تلویزیون های پرچمدار رونمایی کرد",
+        "en": "hisense unveiled its first rgb mini led monitor with flagship tv technology"
+      },
+      "published_at": "2027-01-01 08:50:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "ae7bf3412433a226be6d49851024adf83d82b2f31fd7da409f78beca39caec3c",
+        "en": "4a280dbb75cffc8ecbec104607fdb75ec89d096bbbc676335bc09b2d5daf332c"
+      },
+      "titles": {
+        "fa": "گلکسی زد فولد ۹ سامسونگ احتمالا از s pen پشتیبانی خواهد کرد",
+        "en": "samsung galaxy z fold 9 will probably support s pen"
+      },
+      "published_at": "2027-01-01 09:47:35 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "ebd45e8246d6fc46fb4a74799153d975c96b81f8fe22f663b4997d8b0c700214",
+        "en": "dba690581794bf20051bf05f4cb07c15fd38ab165d8f8575f3ddfbd0803c81a7"
+      },
+      "titles": {
+        "fa": "پوشش جدید با خنک نگه داشتن کابل های برق ظرفیت انتقال آن ها را افزایش می دهد",
+        "en": "the new coating increases the transmission capacity of the power cables by keeping them cool"
+      },
+      "published_at": "2027-01-01 10:10:00 UTC"
     }
   ]
 }
