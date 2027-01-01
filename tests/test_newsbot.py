@@ -1,4 +1,5 @@
 import datetime as dt
+import io
 import json
 import os
 import tempfile
@@ -16,6 +17,7 @@ from newsbot.__main__ import (
     prepare_entry,
     process_feeds,
     save_state,
+    send_telegram,
     translate_text,
 )
 
@@ -173,6 +175,70 @@ class FeedParsingTests(unittest.TestCase):
             )
         self.assertEqual(urlopen.call_count, 2)
         sleep.assert_called_once_with(0)
+
+    def test_telegram_send_retries_rate_limits(self):
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return False
+
+            def read(self):
+                return b'{"ok":true,"result":{"message_id":1}}'
+
+        rate_limited = urllib.error.HTTPError(
+            "https://api.telegram.org",
+            429,
+            "Too Many Requests",
+            {"Content-Type": "application/json"},
+            io.BytesIO(b'{"parameters":{"retry_after":0}}'),
+        )
+        with (
+            patch(
+                "newsbot.__main__.urllib.request.urlopen",
+                side_effect=[rate_limited, Response()],
+            ) as urlopen,
+            patch("newsbot.__main__.time.sleep") as sleep,
+            patch(
+                "newsbot.__main__.time.monotonic",
+                side_effect=[10.0, 11.0],
+            ),
+            patch("newsbot.__main__._last_telegram_request", new=0.0),
+            patch("newsbot.__main__.TELEGRAM_MIN_INTERVAL", new=0.0),
+        ):
+            send_telegram("token", "@news", prepare_entry(RAW_ENTRY, FEED))
+        self.assertEqual(urlopen.call_count, 2)
+        sleep.assert_called_once_with(0)
+
+    def test_telegram_send_spaces_out_messages(self):
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_):
+                return False
+
+            def read(self):
+                return b'{"ok":true,"result":{"message_id":1}}'
+
+        with (
+            patch(
+                "newsbot.__main__.urllib.request.urlopen",
+                side_effect=[Response(), Response()],
+            ) as urlopen,
+            patch("newsbot.__main__.time.sleep") as sleep,
+            patch(
+                "newsbot.__main__.time.monotonic",
+                side_effect=[10.0, 10.5, 13.1],
+            ),
+            patch("newsbot.__main__._last_telegram_request", new=0.0),
+        ):
+            entry = prepare_entry(RAW_ENTRY, FEED)
+            send_telegram("token", "@news", entry)
+            send_telegram("token", "@news", entry)
+        self.assertEqual(urlopen.call_count, 2)
+        sleep.assert_called_once_with(2.6)
 
     def test_topic_classifier_covers_cloud_ai_and_connectivity(self):
         cloud_story = prepare_entry(
