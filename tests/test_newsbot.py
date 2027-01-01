@@ -97,6 +97,9 @@ class FeedParsingTests(unittest.TestCase):
 
     def test_google_translation_preserves_numeric_facts(self):
         class Response:
+            def __init__(self, translation):
+                self.translation = translation
+
             def __enter__(self):
                 return self
 
@@ -104,21 +107,32 @@ class FeedParsingTests(unittest.TestCase):
                 return False
 
             def read(self):
-                return '[[["در {0}، {1} اختلال رخ داد","source",null,null,10]],null,"en"]'.encode()
+                return f'[[["{self.translation}","source",null,null,10]],null,"en"]'.encode()
 
         with patch(
             "newsbot.__main__.urllib.request.urlopen",
-            return_value=Response(),
+            side_effect=[Response("در"), Response("قطعی گزارش شد.")],
         ) as urlopen:
             self.assertEqual(
-                translate_text("2027 saw 3 outages", "fa"),
-                "در 2027، 3 اختلال رخ داد",
+                translate_text("In 2027, 3 outages were reported.", "fa"),
+                "در 2027, 3 قطعی گزارش شد.",
             )
         self.assertIn("translate.googleapis.com", urlopen.call_args.args[0].full_url)
         self.assertIn("sl=en", urlopen.call_args.args[0].full_url)
+        self.assertEqual(urlopen.call_count, 2)
+        self.assertTrue(
+            all(
+                "2027" not in call.args[0].full_url
+                and "3" not in call.args[0].full_url
+                for call in urlopen.call_args_list
+            )
+        )
 
-    def test_google_translation_rejects_changed_numeric_placeholders(self):
+    def test_google_translation_rejects_added_numeric_facts(self):
         class Response:
+            def __init__(self, translation):
+                self.translation = translation
+
             def __enter__(self):
                 return self
 
@@ -126,14 +140,14 @@ class FeedParsingTests(unittest.TestCase):
                 return False
 
             def read(self):
-                return '[[["در {0}، 4 اختلال رخ داد","source",null,null,10]],null,"en"]'.encode()
+                return f'[[["{self.translation}","source",null,null,10]],null,"en"]'.encode()
 
         with patch(
             "newsbot.__main__.urllib.request.urlopen",
-            return_value=Response(),
+            side_effect=[Response("در 4"), Response("قطعی گزارش شد.")],
         ):
-            with self.assertRaisesRegex(RuntimeError, "changed numeric placeholders"):
-                translate_text("2027 saw 3 outages", "fa")
+            with self.assertRaisesRegex(RuntimeError, "changed numeric details"):
+                translate_text("In 2027, 3 outages were reported.", "fa")
 
     def test_topic_classifier_covers_cloud_ai_and_connectivity(self):
         cloud_story = prepare_entry(

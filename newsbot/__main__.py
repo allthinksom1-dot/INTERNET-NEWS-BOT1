@@ -413,51 +413,64 @@ def translate_text(value, target_language):
     if not value or len(value) > 2000:
         raise ValueError("Translation input must contain 1-2000 plain-text characters.")
 
-    number_tokens = []
+    source_language = _language(value) or "auto"
 
-    def protect_number(match):
-        token = f"{{{len(number_tokens)}}}"
-        number_tokens.append((token, match.group(0)))
-        return token
+    def translate_segment(segment):
+        query = urllib.parse.urlencode(
+            {
+                "client": "gtx",
+                "sl": source_language,
+                "tl": target_language,
+                "dt": "t",
+                "q": segment,
+            }
+        )
+        request = urllib.request.Request(
+            f"{GOOGLE_TRANSLATE_URL}?{query}",
+            headers={"User-Agent": USER_AGENT},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=15) as response:
+                result = json.loads(response.read())
+        except urllib.error.HTTPError as error:
+            raise RuntimeError(
+                f"Google Translate returned HTTP {error.code}."
+            ) from error
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
+            raise RuntimeError(
+                "Google Translate is unavailable or returned invalid data."
+            ) from error
 
-    protected_value = re.sub(
-        r"\d+(?:[.,:/-]\d+)*",
-        protect_number,
-        value,
-    )
-    query = urllib.parse.urlencode(
-        {
-            "client": "gtx",
-            "sl": _language(value) or "auto",
-            "tl": target_language,
-            "dt": "t",
-            "q": protected_value,
-        }
-    )
-    request = urllib.request.Request(
-        f"{GOOGLE_TRANSLATE_URL}?{query}",
-        headers={"User-Agent": USER_AGENT},
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=15) as response:
-            result = json.loads(response.read())
-    except urllib.error.HTTPError as error:
-        raise RuntimeError(
-            f"Google Translate returned HTTP {error.code}."
-        ) from error
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
-        raise RuntimeError("Google Translate is unavailable or returned invalid data.") from error
+        try:
+            translated_segment = "".join(
+                item[0] for item in result[0] if item and item[0]
+            ).strip()
+        except (IndexError, TypeError) as error:
+            raise RuntimeError(
+                "Google Translate returned an unsupported response."
+            ) from error
+        if not translated_segment:
+            raise RuntimeError("Google Translate returned empty content.")
+        return translated_segment
 
-    try:
-        translated = "".join(
-            segment[0] for segment in result[0] if segment and segment[0]
-        ).strip()
-    except (IndexError, TypeError) as error:
-        raise RuntimeError("Google Translate returned an unsupported response.") from error
-    for token, original_number in number_tokens:
-        if translated.count(token) != 1:
-            raise RuntimeError("Google Translate changed numeric placeholders; report withheld.")
-        translated = translated.replace(token, original_number)
+    translated_parts = []
+    for part in re.split(r"(\d+(?:[.,:/-]\d+)*)", value):
+        if not part or not part.strip() or re.fullmatch(
+            r"\d+(?:[.,:/-]\d+)*", part
+        ):
+            translated_parts.append(part)
+            continue
+        leading = part[: len(part) - len(part.lstrip())]
+        trailing = part[len(part.rstrip()) :]
+        end = len(part) - len(trailing) if trailing else len(part)
+        core = part[len(leading) : end]
+        if _letters(core) < 2:
+            translated_parts.append(part)
+            continue
+        translated_parts.append(
+            leading + translate_segment(core) + trailing
+        )
+    translated = "".join(translated_parts).strip()
     if not translated or _PROMOTIONAL_RE.search(translated):
         raise RuntimeError("Google Translate returned empty or non-news content.")
     if _language(translated) != target_language:
