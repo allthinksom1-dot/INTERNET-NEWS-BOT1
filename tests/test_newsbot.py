@@ -161,6 +161,11 @@ class FeedParsingTests(unittest.TestCase):
                 side_effect=[rate_limited, Response()],
             ) as urlopen,
             patch("newsbot.__main__.time.sleep") as sleep,
+            patch(
+                "newsbot.__main__.time.monotonic",
+                side_effect=[10.0, 11.0],
+            ),
+            patch("newsbot.__main__._last_google_translate_request", new=0.0),
         ):
             self.assertEqual(
                 translate_text("Cloud services", "fa"),

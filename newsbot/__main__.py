@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import tempfile
+import threading
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -33,6 +34,9 @@ MIN_BODY_LETTERS = 60
 MAX_REPORT_BODY_CHARS = 700
 MAX_NEWS_AGE = dt.timedelta(days=14)
 GOOGLE_TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"
+GOOGLE_TRANSLATE_MIN_INTERVAL = 1.0
+_google_translate_lock = threading.Lock()
+_last_google_translate_request = 0.0
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -428,6 +432,8 @@ def _retry_after_seconds(value, attempt):
 
 
 def translate_text(value, target_language):
+    global _last_google_translate_request
+
     if target_language not in {"fa", "en"}:
         raise ValueError("Google Translate target must be 'fa' or 'en'.")
     value = _plain_text(value)
@@ -447,25 +453,38 @@ def translate_text(value, target_language):
         f"{GOOGLE_TRANSLATE_URL}?{query}",
         headers={"User-Agent": USER_AGENT},
     )
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(request, timeout=15) as response:
-                result = json.loads(response.read())
-        except urllib.error.HTTPError as error:
-            if error.code == 429 and attempt < 2:
-                retry_after = (
-                    error.headers.get("Retry-After") if error.headers else None
-                )
-                time.sleep(_retry_after_seconds(retry_after, attempt))
-                continue
-            raise RuntimeError(
-                f"Google Translate returned HTTP {error.code}."
-            ) from error
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
-            raise RuntimeError(
-                "Google Translate is unavailable or returned invalid data."
-            ) from error
-        break
+    with _google_translate_lock:
+        for attempt in range(3):
+            now = time.monotonic()
+            delay = GOOGLE_TRANSLATE_MIN_INTERVAL - (
+                now - _last_google_translate_request
+            )
+            if delay > 0:
+                time.sleep(delay)
+                now = time.monotonic()
+            _last_google_translate_request = now
+            try:
+                with urllib.request.urlopen(request, timeout=15) as response:
+                    result = json.loads(response.read())
+            except urllib.error.HTTPError as error:
+                if error.code == 429 and attempt < 2:
+                    retry_after = (
+                        error.headers.get("Retry-After") if error.headers else None
+                    )
+                    time.sleep(_retry_after_seconds(retry_after, attempt))
+                    continue
+                raise RuntimeError(
+                    f"Google Translate returned HTTP {error.code}."
+                ) from error
+            except (
+                urllib.error.URLError,
+                TimeoutError,
+                json.JSONDecodeError,
+            ) as error:
+                raise RuntimeError(
+                    "Google Translate is unavailable or returned invalid data."
+                ) from error
+            break
 
     try:
         translated = "".join(
