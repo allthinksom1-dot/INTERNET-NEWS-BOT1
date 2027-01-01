@@ -332,7 +332,8 @@
       "b162bbd9fa505db1b10b7043abf68300f2c54057927ed36621107f616f1edec3",
       "42a0deacfca4504a10e0c13da8b060523714eb01f784e00eac357194c5d77d84",
       "9e65eecd51a2b0404f6a8996cf31cdd27cdad4418a2d9017aac875aa794e13a5",
-      "5dad0713f0635ed753275b8527290b4e1af3da34c6a04fd7de649912927efe4f"
+      "5dad0713f0635ed753275b8527290b4e1af3da34c6a04fd7de649912927efe4f",
+      "9c4c89f023f752acfabf68f96b78a1f673c26d40e059365fabfc70ab1545d24e"
     ],
     "https://digiato.com/feed": [
       "a28cf18c87f35a7db70e772a2c19dcf3c83d78c9d75d5125ef0166e465b11b85",
@@ -400,7 +401,10 @@
       "014b0679c48ce33a12fd92bb18d951864c6f5903532a35e75d53708fb0b53332",
       "3cf4fba210c2d0a3419f1d92884c738250667f1087d9d3702e97f6bab330ab7d",
       "ba3f75ccf4af84a75b63676f181ad1b62ce8552f06b3c98d9cd8e6e9f748f383",
-      "dc5106f6736076ed477a8a149899b97a47e4ff957bddd2d066ea007e7214335b"
+      "dc5106f6736076ed477a8a149899b97a47e4ff957bddd2d066ea007e7214335b",
+      "4c503b5e664d55c974bb69cc37712fca013e182fbeade823fd229d0de97556d8",
+      "73fa0731767b46387bd23d666b05d33aa18f8983a04ecd457fc655a5ee29fcb2",
+      "9a871e5d93d10e347f279ac7f4447638cca7862e8db96b1cf7ef5bb94946bfdc"
     ],
     "https://www.irna.ir/rss": [
       "26b7b2bd634b9a1a61da9c75c1117d14bed1f2c70d9af5e23d9f7ccdfd1b3c8f",
@@ -432,7 +436,27 @@
       "1fb1d5625153b963b3150dd464f32dfa8492bea31476d654fcdbf603f922d43c",
       "5ad8e28c722ccc2c48ff81c0be11c35cb198ccc91fe89c7d84a1290282081b43",
       "8e9175a517ede6cd4579a6ed7e96abb7c6888b928cc5cb85e54ec6c4aa4dd2b7",
-      "fbb4ca5e55e9cb59ecfd0c95c4c23498ef0769e9cd4999506d2dc93a28664b18"
+      "fbb4ca5e55e9cb59ecfd0c95c4c23498ef0769e9cd4999506d2dc93a28664b18",
+      "235e924fdc3f4cc4c32c4002f65cdd16a652621d1aa40ddcb9f23441761d0323",
+      "1226c4969d4cd66b93e2091c4947db04d2b6a22b420fb3196b4f76b0c67057b1",
+      "f0af1ba6b73207048a822461d1947dd705d8a71f2dec587b13b82c793820e581",
+      "713764f3db619c15a1e7bb102be439927648b5597358036d011376aecb763f57",
+      "a763492aae97c0fe8ccdcaa0be27fe86eb9b180d6edc1822cb715c1bf6264f1e",
+      "a6fd1133f412ce3b3518d84ae0751f8dc029acdff9226982c0941170f679dd66",
+      "c3090ff0788bef6b1f969688f899100f88a9c4f73c889389d321c1f6a1b9a93b",
+      "05258eb38d78389b470c6d28ef1f8f7c1237e336f7f7b269de6bf35bd8e57c73",
+      "87a561eacab24cfbdebda638ead2f9cd27c7b4aedfa6eee74b9dd844601c9106",
+      "49077e1cd653422930d18e3a3c1522c28f41a74958b40455f7bd7482a434279f",
+      "7775d65595aca32f1f1c57c0dc49b2b472255974123dbca33f9361cfcf2b67ac",
+      "fb0ca7ca15998ec1712261035e6ba4bb9917051b0fc279df23240af1634f9d25",
+      "de19e0dcac7c70d5d0949f2a2acec5abccb69fd401f6b0049aa08396abbfb766",
+      "b070abe9f5c269c8d2672951d77746e70e55be9519096602ef091943576c68a9",
+      "47270bc2e10ea3a2214252c85b28e9004f6a800182531bf765d9862b4b7fab1b",
+      "52210d4935eb1a0d2965fce0f4e0151497d7d6b85bbdf9a60c86b94a4e6cd86b",
+      "11f2bbd0271470219e485fc8969f725d5302b93981b1f158c3db61882df334ad",
+      "93305695183b273b9bc3efd9397204f2f104c440df20d6da8f50eb61e1bfd78e",
+      "61bd41a6a4f6a5129f7a2161dc56861aa605b08c0d2cb6f1e88bdc196df05ad2",
+      "e5ba10bdfe0a2e078b677b1639ab22eb6890389a95d98ca71227453eb144a9b8"
     ],
     "https://feeds.bbci.co.uk/news/technology/rss.xml": [
       "3614458c64208efc6c6c26dd50631c649e6c0e961be4717eb3ad99dfa6497ac9",
@@ -1032,6 +1056,211 @@
       "bc56f51ba16dea0246ccb621146248f50930f678776093970b52695dfdb503d0",
       "c25c906fc493bd2af02cb8da66d2f00c510d5c8f3f474591f4be754f8a5d8678",
       "9a113a9fc981071c3003211aafbedb980f672c4ad54645acdc186d4057a2697f"
+    ],
+    "https://www.cloudflarestatus.com/history.rss": [
+      "cd6bcb77a3299165203cf2fa50703f045893099c98d96cb887652763804cd467",
+      "34daffe28aa4b7f8e1f02a79898f68f0b741a0c9ebd0db6187a5847dbe455836",
+      "922d5445917be62b086deb94fca88bc1b762f90a2f0eaf9f81bd9ae48680d553",
+      "46ccc146721055aa6633a0e8d163cfac36d26500f9d5b638ebc66d314f7eff8f",
+      "87baeb9f31721d27d15a25d2e67b7085b7dc6931e8192d8c27048f08953fa022",
+      "458b63299f341a165235e321a64d3d4218ac866ec7308291a27b1c8b7f1200d7",
+      "fa3b606431999454b3f9db7c9b669b0a6a630be2f3da0d9dc4fbc565b2ebb63c",
+      "622947f10f10d90efeac834a93dfbdf61fa5f5508fe80836142bb9842012fd6b",
+      "ba31717c8adf83bcce1055efe5e5284d85f925a10d352d51a46d9537177a74cd",
+      "34ff66eda7513f98165420881e0be63860ff1abe4340d1aa5de0b98b0ffb2269",
+      "6f74c9d29b5d3a727525774c0e534ba5c00082f5f56fd86032286db94ba527bd",
+      "7ac554f918db1b923d3aabfae35b41c64b85c2d1bd65833de8b4496cf85d9f05",
+      "deb39b7297deb703c1905d8bbc90fb88f6623aacbc2e33e7a14731c3a47275ca",
+      "016437f5ad85a93ccee3721ebe415e0eb38da63cfdfd54b2bd8357fa2f8bcfc1",
+      "0b2dbd4f94ddf1270f78ab9d959543fdc76d21792471fe5a27457f45239cbfcc",
+      "7d48352c488b6cdd4bea1a001a16cedf30ecf5cc69b67af8b00f0a1f74feead4",
+      "c0174826f7d943db9f60828b6703216563170ce0fc2c479ccf36e96feb38d3de",
+      "43f9a1ff3c7980fa093f7df935b9086d2ddbecbcffe3fa96bd61df02945cf92c",
+      "b9e15be735e72309fe0beb5ba3d9c898d112500db23c70d0d47ac076577ded6a",
+      "a3b5bd7561cf219ba0634d2cfac7615303395a49867eb4511dc0920763831a86",
+      "36dd9f3966da667dfdb9f69c824cc2493b614d427c416704a1d578fda43643b6",
+      "416796d16cdd144e4d6078b3c685b15dc9d04e7cf2203b57b692c7e0eb00a8bc",
+      "6e4dec429b9dfea5da173e721963d07bb51aaf733e443b5121310cc0e21effb6",
+      "25a5388d64dc0a1a2a4b170436581d89531977de9ed9a5cde24a286608769f6b"
+    ],
+    "https://aws.amazon.com/blogs/aws/feed/": [
+      "6c1f3b58bfd932eb059ca71550b89c7b8458ffe5181db6be63c58fb6fb50ef51",
+      "d0a7383efc19c97b0f2458697f5dead96d3d26c39c6a2bceb702cea09cf26f47",
+      "6c3ab012e755d28d72fca6f1eccdc4c0aa2d4a64e076e162ddb11f86e34ef6da",
+      "bf67988ff5f4f1fd1d82017f2f3d96d565a7e7d9f570436fca447865b8edb85c",
+      "f54c525f4f3824977f5f0bd76d16db6fa7fa1bd7376a1da83a8b71eeb0bd6865",
+      "634de39f5c92e8d18df6d84e08d69babe6764e5e5da942ece29504500a324ef2",
+      "5c7a9a3acd2835cf78642d07df974a5750b3b0aa02121a3bd06542f7814d7f2a",
+      "6b7c3718b045b81cb9865b1ed0d85056e55c8a475c175d44b8a21e42f6822511",
+      "896665fdceb53dbd6393ee123b2f2d6d14ae78617d007b84fc0d7e83894fba6f",
+      "70e8a493f8e1e97d4a5d15ca96db71540976d55d9b9472b4fcfeaebf7ca53e51",
+      "4841110a75db80accdb3fb202fe14a40a17641d601d355b8baf58f9d023669a1",
+      "2f59ce2748723a71b9ee0d153c5fd67c37cfb08fcdc5627940f690e3b6297bc3",
+      "92cf5c7b0a8261c851bf5ebd2a0e3e93d4f572ae3f67629c5d35692e81d0de13",
+      "c067c90918423637eede108140f1f63fb9de20fc54e9579d8313db1d2c6960df",
+      "bf2b740147b98cfb4b9e36a4ea86bc75b5c24a95062c1687cc969721a12ee4a4",
+      "7c3ec056c9b7d81ddd4eab67038990cd9b138094968db5248cbe9c74dc36cea5",
+      "027aee3189597a4acbcec86e43013f10bdc06d5d6df40f591ee802b99d3c01a1"
+    ],
+    "https://status.aws.amazon.com/rss/all.rss": [
+      "1225a195c677d648ebf2a507a7ccb58d5b868a6328a38cc9419ff362097791ff",
+      "df245c0c283a044be28c3a01b773ed91882a0ae31062a189909e021d58d06af5",
+      "1ffc650c743997d30dfa71f0b2c77cf8bd635e848c469d2ef626e5d296071d1b",
+      "0d5a0a1cea3cc9dd85b8d76228622f1d9ed1726bf72e878a2e624889db105948",
+      "799034962da4b55f411c1b580b1b832da9cb32f8078125aa644847a73c17ee8b",
+      "1ee1f33d69b4b1c5933080bc7af713db264851b85580839ac079dc789159b84a",
+      "81b8b37931c671db4ec34ee7ed7e75c21d63bef696562e5522876eaea8a43271",
+      "cc19884a709389166646a77459cd840625f0a30f45d0d5fd4acaa8090a1dffce",
+      "f6a0bf68d41cc78aa2788c672e02f64265f2d6abf347ac7ee7ab7f28d67a684f",
+      "cc08af335281e3a297926b579b223118b42869fb11ac7f70166b4d5b5bcf5797",
+      "7a6de655f5f217f1da84e61c45fb1d7696b5b6b31ca193565a496ea5cddbc66b",
+      "b20654ceb8557ae1296d96ac859508524ce8a1d6580a6b6fc11d76d01a3603a9",
+      "9a4b3b3e68d6fbde412bd4cdcc042fb81eab9aa454e25f0ce3d91afb8f444f48",
+      "c4e5bb167a818c74c09de2b8b371080ef89c3fc65a554ccfd9d83c0a8b496d60",
+      "a5499bd6dbba9550546f15c940dc457b3c20a44e5b9c1daeadd88250a036a103",
+      "a3dbfc164f20b4aff99013e579410fa0daa5ffe706d9811084bcee7240de2d31",
+      "282dd48f8a1126b243ebcc9e7b63c6784dee562ecdc4696cff6701d11d11c034",
+      "377c9988520f1ac4fb75d58a0254dc20430f80cacaa394287ab25ee3917494fd",
+      "002c29afdb9f94c037ec4a6b5b6579eede4f9edadc56441198da5a0af8d2772d",
+      "9cc2e382796161fb9c2efbd92677b43ddc8174dcc10228aa68361d79cc7ece93",
+      "7d5ba16a7afb47d46eadb5b2acd034426b364f9126992b7de04ee02d649b2f2a",
+      "6c77acdf507f6c25165aebcd23e02c9a1e3772a131372898f30990ef4165bea6",
+      "98b00a1471d90b1a2394d87de4782e63b06c336e82205cc0beae6d60bd90a299",
+      "5d65445f47ec80459142b05f03b96d959647565d9a650b5896ad54a010e5d135",
+      "f1ff9bad7ac7c15b8d8e194b8c82fb4c1cd3a1195507b695a8426e9ca8642300",
+      "215820078f143f8fc825c1b14f6ac5c3a2cbeffa7ee4939c6f0dce385d054b0c",
+      "b2801de451bbbde4952b828bc1c908cf1585b9e94967fe9ea6a5e8dd9468f15d",
+      "68e9b43fd0bf3467b386d3c73f0bb4e65cbeeabe92e8d8acdcca7c1378c07637",
+      "f1ce90c40fd53117b1dedb5cbf9a28dd3e9bd0e4334afe24639f4c2a1065263a",
+      "7bd099fcfc6c5e5ac1bc8e32c2619b1f61b5d7812c9de1a263b98d3baf0b696e",
+      "0a2f343ad35096291453e8423a99f3dd36d0b647f7adc2c904aa7586dc7320fa",
+      "1f531943d372579d02434bce2f9ff23726dc116772948c4d1741b2e655ea8b2c",
+      "198811ea8b6425702fcf6048bbc8c0ded037a47b3ad468b2b2d828d2cb02dae1",
+      "fea62483e4c160de73dc81779daf8b8933de7e5a7cf9b15d66045fc1266df00e",
+      "13a0a72a2ee62f17b4039fa092da68c3e55e61c6cd1b3efa2b3de46af80a75b4",
+      "121abb78bbcd4c9bcd052ff0b15424c1c8c1a34ec10542c736480de949504254",
+      "487cd39fc11a5a88de203fe29210ac661bfee920442c14f5e1b985140085926d",
+      "0c176a94258763bf845828c3e71093b371475e3046499ec3ec900a8cc02edcd5"
+    ],
+    "https://cloudblog.withgoogle.com/rss/": [
+      "df1697183f6bca5244a7f9b6b02b0b3b0f609a67609ae85a4388b1a3b104e42e",
+      "252856162f06244d99f1ec5b78fb49b9743c4ef2d8dc6d7a77c5d7b80d95fd90",
+      "d24e27fff41c8fd2ef2e09d62a752f79f60ad49ad1e92b7866115c2d3a80abd8",
+      "7fe25a2bc600bee698219925b618625718e74adc52fa4e57386d02c2c9fd2059",
+      "dc216a40f56a056f71419084e47d4b4b99d4a508b6c2d6c194df896bc166e31b",
+      "465b067eb52c006e0678ba425eb1d101852774b1a91c4b6cd5dabcb35946e55f",
+      "57e7c86f1adb6fa815783cf78a570f705cafbc39129c4858d57e58c1de9305c6",
+      "3e86755af5d90e1beb4bbe0a6de0a6277aeaf8cd38d67f7c01861908c2b1325a",
+      "05cc903ed1eddd98fc7c74e369e228e86d94608b24194f4d3c8d9c553c2bfc2d",
+      "769867278bca309a1dc0cde706cf482db2df1776dcdcf84f2ad260559be3fdde",
+      "2b5c84b0751fea5c554e7a7e45f2debd434e9f5360968c4f3174d44266ed2fd4",
+      "8284b795dd7c3def6b57265315e9301d031935b3d97819a0d43fddf231019892",
+      "2002bdeb43710cdb2a124149a15f52c2f5e54c062e6affe2d0c88b59438c9476",
+      "84ef4ed3704c2f8e72a386e07a4224c8a3536f6585b9a2f425659bba41e7a412",
+      "15947e91eb646fc44847dfc97d215fb6dff34e98055fc4d418ee07b49a415560",
+      "261292196a744ef90aef22372d43aabea25e0804ff6167998892a0caa58c879c",
+      "46e81df3e962257b4d056fcb2acf8fbb234f13931fd3303eae1bb45bb5af43af",
+      "6a7a7c2d20ea1836565c09fbbcb0447fc4cebef7d516c6ffdb4e0bb754bc7ee5"
+    ],
+    "https://security.googleblog.com/feeds/posts/default?alt=rss": [
+      "bab85d0b279a1bde937acec907c8498c7c28d18a4576f6759a8262d69bc5534f",
+      "d1fd0022ee7ee0b6d543075e9f4b176a6242b53421c31d28a2b17670f006500a",
+      "da086d8062d733e606a63b6505b4a22724b2ba77d4d057e20b5171f027a3a147",
+      "8b61908cb1da14a48a28a9ad75167c11a909b9b84a27a5dda726a618ae00fd15",
+      "905da801b08968953e39ca571272b71c2988fea66d7a0f8c13eee2daaf70083d",
+      "7488faa37f6519e4f9f3d9eed01e87d9ec50b3ded569b89f10fbad0bf4341f56",
+      "6785a2e1d5b93dbf4411ce6e40a9800ae96c82cee38afe415dffc4f8ec55477a",
+      "9b81e5a93d94c17b3da5fa5664271449012065e129aa79b3f761281692aad745",
+      "08968314461f5e686503a3184ed3faba8d1227d1c83bb12a7b516a5b5191e394",
+      "38edef9676731d7d5e7793435b06a14b360592fcc1ab84634fb3071f3329fdd8",
+      "15996841c54ea622bf95e15fd665bc204a1a862435eee39e0863bd34ecce0230",
+      "de8a3e0d741dac9eba54cc99b8941f3c19779bce500d2577fa7b300ae520601a",
+      "971e747e77f99b1a345462acb90dd895eff47db87f8fdb7acbd0d03194159f30",
+      "85901cc5d5ef254795511ddba7039cab6bfebfe74618574a30efff54d2dea81b",
+      "92507586ca0e252dc8c050747b6263062fd38546d086f6a2f75d9d27d28f7748",
+      "acc7f67261d99c6b68be79077b25797216db3673c0b5debd5bd320088323736d",
+      "624ef3c16ae646af4a0e25fcd8ddcb4e86dc955cb7c84b1458142ff1267e557f",
+      "57b696c4b726ae2a392bcb1c883dbd5c0837ff8b007d5c236934a37823e0a38d",
+      "d28c199d47e3d7b9ab4bfe6c90d8e4b68b7fbb86a03245a002252a25305064f2",
+      "bcddc65acc491694a7965f955b78a09fbe5cbbeec13e2eef1cacdf098e0543a3",
+      "e5c118435e872f423adf0cc2524806a1252adf7353275d6df81eec87d003cff6",
+      "ce1e70f833abf606246fe99480724e77ae5cf334ef6650318e09ff5da6ca332a",
+      "b0701e10038c168189bec806846d7beae30dedd8a91c5ff52a1479bf4f21e574",
+      "f734fcc23defd41b5f0b26205cb8512ce0c9b0cf0282356c9c8a67180d299976"
+    ],
+    "https://github.blog/feed/": [
+      "e329233cc38e60b6a4589fe352727346c6729145f94adc50589b515bebac633e",
+      "34c249545b18382e7fa6ed8fa4ba012beb37c1a294e0c96d3ea238f65da0ffc0",
+      "9df1b80a461cb03fb13beced554d17454a48b733e11036f319929170db9480db",
+      "96d8fd6e588e43546dda3611af5ae5881ee299759200207620a812a1c7dd07e5",
+      "452ea2744bb0dc1f13f2678d6f9a7875f6844c03f6f7b16449367c16631488e7",
+      "34ed5274a407d819c05ae7125e2fcac4c374febc4bb8d33ad90dae6a1c59d56c",
+      "f9c770def25787048b7aed7373885e06c7a87d1eb0b92459cbc995d85fcfba58",
+      "dd4326a52b06781f020b50a23a557e420bff88f17482f7b5b4e95cf8d812db1d"
+    ],
+    "https://www.githubstatus.com/history.rss": [
+      "547076a0bd02d5a6b53e9a52486bdc9863c9665de5a389d8cad5fa163ad9d561",
+      "5ac448d511c14ee09f486b96b55d80ec05880d070a915847f362f63cf5f1dc21",
+      "9a63172d702ce57e02346fc27bf6e266a3a14fb40db676ab9ed3684f6b58138d",
+      "cc3972f3d199411898c3c0d424abfbf33457c8af8bdd39045cc3d5561b010ee5",
+      "5e305075fb5647a0d739164826c6de8d89a87aa689bbf7de83059a411761a6e7",
+      "b6e210cf29b1d5ff24b218a1eee33d6466ef5677d635c4fed291b0b362a84280",
+      "989a9f966c70ef53c323f2456ebd6abb70f314949a886fe9562fab464c5170b5",
+      "6ae8bd15884a252677dd553daab0135205b2f45d9443d4a82c0ee80c3b55e753",
+      "90f15e7221fc8399a639bc622c4f3311d85068052f56f5af3501c1dbbf781c78",
+      "91f7f85a477e3012b3eb7e996131de103c9f7c9205a62c80561af58cded11555",
+      "8afab3b83ccc755ff4ad0b1b9e137e59cc6393e075a711d7e9e601f375c348d7",
+      "dd5a0e3599f778eee936c3672957e067e543de4f154edbf7e70dfbd33cee1398",
+      "533d9804e4da502a00c0bfd1d9d9ad1d08255adf99fe02fe46fc264786524800",
+      "4675c274dfabe6caac1f7a67fd49506657b93b8877e363c1e186ea6c1f643ef3",
+      "ed293eeb933cc4d3234c9981e1300f44e368239307eac7572c2d068818556cc5",
+      "71949fe4a1f657a11f90c7d6c9718ac138bba8acd3162ede40ec133b37b5ac1d",
+      "5b7753384e8d4a57b2fe9041645349cf7b99a8cc1c645a7301283fd2dd7973d9",
+      "c6d3a7a02cba2107f3647f19be27e99a17d6eadf21b22976ff403b3faaba0fe0",
+      "f0fdec96dce07080585f4de75f241a04cae989bdd60268d6a77ee01919a98459",
+      "c426ba2443b72221ec8685ebc5e5ce324acdd6403ed2463fbb41f3fa284cec4e",
+      "6007e507348416f0990e69dfb91dc262fc91a1cc37032039f7bf0421197a0830",
+      "6bd9cc72c545b31a2ff1bda1600a7d09d7fa1fe48e7643833d1cb217dd3fda89",
+      "f4a1286eca898f2fd1d4965920e0b61f0d417ec5cd8ed69a7e1fa1689e633730"
+    ],
+    "https://azure.microsoft.com/en-us/blog/feed/": [
+      "89f9b3c88d39e814810bbb52e015414ab5adcc7f2a4c7ad46d2b854c30ee4e8b",
+      "95b8ca0d2b4c2377f1aa76ca7d40e69a44d55e9d28fa4dfc2dbaf31851844f31",
+      "20d2b57ab3c9c139cb1d6a30d485abb0bf2d6ba687a4909aaffba5ea0c413a27",
+      "3a19317d9d9fd2768bf8ef9a7abfae520a1b1bdb1252548764f837c45a92f459",
+      "fbfc7ebdbca4f8e67a8ee9f075653878492fb632cc15c5907513947244f91673",
+      "8886a2309671004773d82c3a6169b0adf0c58f262dd1f21b2d64a736265c49a5",
+      "905f82c811141e591494611b79cb2caa38304a8ff3517f2edc75a4316bc173bb"
+    ],
+    "https://www.microsoft.com/en-us/security/blog/feed/": [
+      "d86f8808d3bd94dca83fe77252d087336b80d129a91c10cdd27ad313543ecc59",
+      "86c24ba36c577a7171ace5c7c1fd550d7b47d5f89cf5c4d081871de612462b4b",
+      "b85b536ab0ccb19d17610b78baa966b09b86a0d1f7854dfe063dc65f99ee0a5d",
+      "5ac8dd8223e5057d3b35ac23a792850eb948f0d4f3a1bf92e97915212a22f640",
+      "a7546261d731b542141c0d02da915dccc8a5ae6eb8dae77dfc1a33037b1d9824",
+      "765eace2f89890d6b184d2f0ace43fe4cc061c83d5c846f5c6e6b76b9a385ac6",
+      "17efe9c89b0cd746879423f2a0dec71dff37a6745ed2698db20464e8f42b4ba4",
+      "f2e5828dbc06e41518ff0981d30baf4833b7b5d51c381ec5fce484a9d437facc"
+    ],
+    "https://aws.amazon.com/blogs/security/feed/": [
+      "dd31d1c94e811e20ca6568cbf2f32fb448b489e8b4f58aa128e62d0513be20ca",
+      "131c5915cff6ffcbcffddc622245baeb92b27527878ddd7f2e834bef3e3af45d",
+      "f430f139d8d944369d77640b2375f0bfd1de3e9cc62f31d097bebb13dfe31633",
+      "715405309e57e0d3cfa64f713ac085adf5f2dbc9ba000841834e782c79253e04",
+      "ca044685e6d96955de6bed32ef3a512f03fb079fcd0359f55f9783d0ff9b3c64",
+      "ebacb41a527a7ec2f26beaeca281d322f574247e62bd3e9ddef50f8fbf106e98",
+      "f6d1112fe7c87a77a760db892dedf9dacf4c13973e0626a779f9d984b26cc7be",
+      "1d9d6e9c6889f995eb78a8f968fb62e6e5711e320cfb18d1c29d4fca98458c59",
+      "7e3d8836fad1e47683c765b5076e038524e3346ac6a0d1ce34e04672359f24a8",
+      "602d4abbd8ca49ae0461ca4fac08669893d6856e7d6304f47dd7f3f0d28d1d06",
+      "7097e80a864574ae59f7f0d3a10bc29d49bc6da44a75d90d263303116c166a67",
+      "07d23f4e7f92763d04e3c64db0ab48c2081d16ac22e339707033656e335e77d5",
+      "f50953d39a6b82c0667ba70f948eb9964d583fcb0acf1988d39494e2144fcb2b",
+      "76f85635cc50b0b2ddc9a51181c9724d3369e18e675095d88d4136282e927b53",
+      "9235718cd591081f6aa86d53f3e645610c23f6cf36a91128361d3a8b23fc555f",
+      "dc7f95ae460ef2939166a7a4837aac24d6671193cef9b9b582fb84aa52a3383a",
+      "d8b95320a1c0840611f1e82d791c4e208c19d758bb71d3c0a20f8c55c692c851",
+      "8546d8457d4a373a79e8ee6c30fd2be7909271b821070629e5148711712b7bbb"
     ]
   },
   "initialized_feeds": {
@@ -1056,7 +1285,117 @@
     "https://blog.cloudflare.com/rss/": true,
     "https://www.cisa.gov/cybersecurity-advisories/all.xml": true,
     "https://netblocks.org/feed": true,
-    "https://ooni.org/index.xml": true
+    "https://ooni.org/index.xml": true,
+    "https://www.cloudflarestatus.com/history.rss": true,
+    "https://aws.amazon.com/blogs/aws/feed/": true,
+    "https://status.aws.amazon.com/rss/all.rss": true,
+    "https://cloudblog.withgoogle.com/rss/": true,
+    "https://security.googleblog.com/feeds/posts/default?alt=rss": true,
+    "https://github.blog/feed/": true,
+    "https://www.githubstatus.com/history.rss": true,
+    "https://azure.microsoft.com/en-us/blog/feed/": true,
+    "https://www.microsoft.com/en-us/security/blog/feed/": true,
+    "https://aws.amazon.com/blogs/security/feed/": true
   },
-  "seen_events": []
+  "seen_events": [
+    {
+      "fingerprints": {
+        "fa": "76075356f1e909accc2fdd162b47757d8424f437b824629e9aa04b798416840e",
+        "en": "31a05398562ca71051e86a9ed1a906f38491116fd69afcc46a9a668de2bef477"
+      },
+      "titles": {
+        "fa": "اقتصاد نفت ایران به تغییر رویکرد نیاز دارد ارزش آفرینی هر بشکه معیار موفقیت باشد",
+        "en": "iran s oil economy needs a change of approach creating value per barrel should be the measure of success"
+      },
+      "published_at": "2027-01-01 04:37:12 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "d03bc34f7ac1f88b454d479605851a7355e98d83594db5abde305f282edca5cf",
+        "en": "29cbda4cd0d8a789abde0385d0ef4469a5abd9d4f0af4cd8d706ca12001a5da8"
+      },
+      "titles": {
+        "fa": "نیلز پرووس در bcrypt هانی پات ها عوامل هوش مصنوعی و تصور اینکه چگونه همه چیز اشتباه می شود",
+        "en": "niels provos on bcrypt honeypots ai agents and imagining how things go wrong"
+      },
+      "published_at": "2026-12-29 16:00:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "b7d65169414563ecdbf4080cd7c48493d0acc31bf0754c21fc0aa9ae82a7346f",
+        "en": "8b9851e87a7512f24eddc8bf210fa45d7bdc2ebec938a82e04c363bce5066f0e"
+      },
+      "titles": {
+        "fa": "مانیتور گیمینگ ۲۸۰ هرتزی aoc با پنل اولد چهارلایه معرفی شد",
+        "en": "aoc 280 hz gaming monitor with four layer old panel was introduced"
+      },
+      "published_at": "2027-01-01 04:15:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "31c208269802f87664055efd22b6ffc52796aff45e6a56766d9c1ea06db93d09",
+        "en": "dea9f81456908f62594362f3c2474bad9de4a899536494221ff61edf88bfcda0"
+      },
+      "titles": {
+        "fa": "تغییر اقتصاد امنیت سایبری عامل با mai cyber 2 flash",
+        "en": "changing the economics of agentic cybersecurity with mai cyber 2 flash"
+      },
+      "published_at": "2026-12-31 20:00:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "ad7585c651dad0620d31a445ea460fb04a721a7a1cb038f70f62f6aabf1fb91f",
+        "en": "46db3a2ff20c952ee2c777f534ee9bfc7b994a9f16f37898b3631a41eaf1693d"
+      },
+      "titles": {
+        "fa": "آیین بزرگداشت ناصر دیوان کازرونی در کازرون برگزار شد",
+        "en": "the commemoration ceremony of nasser diwan kazeruni was held in kazerun"
+      },
+      "published_at": "2027-01-01 04:10:22 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "9e84526d66a3596ad565b4c20eda6ecbb65a54da1e8cd675d5406dee19b3da99",
+        "en": "022a8664fad7a2ed0df454d615a55e5f1b5a3d3b82bfed8d12ac1b464a8804c2"
+      },
+      "titles": {
+        "fa": "سم کاو و هواکاو دستاورد جدید محققان گلستان برای هوشمندسازی کشاورزی",
+        "en": "samcav and havacav the new achievement of golestan researchers for the intelligentization of agriculture"
+      },
+      "published_at": "2027-01-01 04:18:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "ea554922ac824b78abfb658138d247cd6a6c097c77e3499d02b839ff5f75ada3",
+        "en": "07a8b5be5479dba678187a0539299a9dc5328cc6e300b02ce86a5e41dc10c134"
+      },
+      "titles": {
+        "fa": "چرا پشتیبانی از قابلیت های کاربردی در جی میل متوقف می شود",
+        "en": "why is gmail deprecating functionality"
+      },
+      "published_at": "2027-01-01 04:30:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "e2eebb1e958e8c8700288c2af867d41fe4842914139152f4adf3efc1ec392013",
+        "en": "33901c24917b6a4951b17b5e7bfaf1fe3d04c33e749c253cf393f05978c52e28"
+      },
+      "titles": {
+        "fa": "دیدگاه های cloud ciso 3 درس امنیت ابری از سال 2026",
+        "en": "cloud ciso perspectives 3 cloud security lessons from 2026"
+      },
+      "published_at": "2026-12-21 17:00:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "11e42c9f9d2045fe1ba32d4e9788044f9de7dc0d26ea21a30fbff333eea962c3",
+        "en": "0b32e0bb0741295f212a5b2e8ba20aab35697c1c320425c918317d2cf6ecc106"
+      },
+      "titles": {
+        "fa": "aws به گزارش گواهینامه c5 نوع 2 2026 با 186 سرویس در حوزه دست یافت",
+        "en": "aws achieves 2026 c5 type 2 attestation report with 186 services in scope"
+      },
+      "published_at": "2026-12-21 18:41:58 UTC"
+    }
+  ]
 }
