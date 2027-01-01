@@ -404,7 +404,9 @@
       "dc5106f6736076ed477a8a149899b97a47e4ff957bddd2d066ea007e7214335b",
       "4c503b5e664d55c974bb69cc37712fca013e182fbeade823fd229d0de97556d8",
       "73fa0731767b46387bd23d666b05d33aa18f8983a04ecd457fc655a5ee29fcb2",
-      "9a871e5d93d10e347f279ac7f4447638cca7862e8db96b1cf7ef5bb94946bfdc"
+      "9a871e5d93d10e347f279ac7f4447638cca7862e8db96b1cf7ef5bb94946bfdc",
+      "350c6565992ab2aec2954822a21b26dd460fb57c1de27cfb8770f4e9fa0ba0a0",
+      "f294f3782cd933cb1616681d22909204e4848577ecfedffa8c32386f247b6e1f"
     ],
     "https://www.irna.ir/rss": [
       "26b7b2bd634b9a1a61da9c75c1117d14bed1f2c70d9af5e23d9f7ccdfd1b3c8f",
@@ -461,7 +463,9 @@
       "9eabae4c57fe6055478cf226021a8453086ed9a72ee0220e764cf87ee9b9a51e",
       "7518f1923e7a3e1f1e3ff0857b2e6f0fe5ab28c850fcc06ede21b6ebde0f7af6",
       "2d343d3b6dd68b0697440ed7ead549a26c3291ec5be42368430a26fa841c7e1a",
-      "a59246c3dd56d6abcb69ecdea7a6aa763d339db07d45b9d24205b10214622ea7"
+      "a59246c3dd56d6abcb69ecdea7a6aa763d339db07d45b9d24205b10214622ea7",
+      "4490f78ee3624ced3259458d3a45792b82f7aa5b785f1b238f12a101057fea9e",
+      "90cb851732e71e2c9aaf8aab81130830339726e349060b4c43bd103568acc59e"
     ],
     "https://feeds.bbci.co.uk/news/technology/rss.xml": [
       "3614458c64208efc6c6c26dd50631c649e6c0e961be4717eb3ad99dfa6497ac9",
@@ -504,7 +508,9 @@
       "076e389c3a3c4bdb14000f8938b514c4788f0ebd9243e02c3f63c659334b172a",
       "0fcd41bf70d7710bc20e0eb54188cda4969cd16c1fcade24cb6b31fd52ec89db",
       "d039d72dca5933015297ad64710f94c07dbb648ac5803f1399ab19768f3c5573",
-      "6e6e3bbcc8a0441d3b29c4721d5717beed51957ac5b7eee1e6f6400e87e137b9"
+      "6e6e3bbcc8a0441d3b29c4721d5717beed51957ac5b7eee1e6f6400e87e137b9",
+      "1d8971505c013268bf51e80a72057089828365b17098e2a74e520f78b17f0230",
+      "8d417097ddfb1fb23836377155a0ebf2234562a6bbaef90a8e5a32db77817541"
     ],
     "https://www.theverge.com/rss/index.xml": [
       "9246625904318d29de92a535769efbb567ee33c18bd3fb424be255a84f89ec9f",
@@ -514,7 +520,8 @@
       "a2e97c262287846227147df08bf6d4c0d942278ee10fe93eafa7685fe6fdafb8",
       "8943366d061c6a42857c36dc82b85ed91b28596f4acf16acb20b01cc93efdf13",
       "a5a7608285ceef564a483b2dee5a4e756133719a2e4f342908c75c1e1369652b",
-      "9ea6ce40e7e6cf38637f1e192ad85dcc0dc304fc3eef176da9fa2fdadb23daa9"
+      "9ea6ce40e7e6cf38637f1e192ad85dcc0dc304fc3eef176da9fa2fdadb23daa9",
+      "e30e941971fca4e22165bf170ea6216ecd380b1235fd0482335e888550f295cf"
     ],
     "https://feeds.arstechnica.com/arstechnica/index": [
       "57b6119322c91891dd57f7b99639fae0166abc682886db08097d6ae55342690e",
@@ -1256,7 +1263,8 @@
       "8886a2309671004773d82c3a6169b0adf0c58f262dd1f21b2d64a736265c49a5",
       "905f82c811141e591494611b79cb2caa38304a8ff3517f2edc75a4316bc173bb",
       "f5db577139ff877569f06f33683fc777d385780289b5180a1150e81dc6684d62",
-      "53eed556f56b32c18d34de552ff086775bc2e6b1fea5466a2ec7b752bba6f1d9"
+      "53eed556f56b32c18d34de552ff086775bc2e6b1fea5466a2ec7b752bba6f1d9",
+      "5c7eb1c6ca283c46eba7ee9fe147adb8ebb672174db87689347577d032b1bd07"
     ],
     "https://www.microsoft.com/en-us/security/blog/feed/": [
       "d86f8808d3bd94dca83fe77252d087336b80d129a91c10cdd27ad313543ecc59",
@@ -1602,6 +1610,61 @@
         "en": "beyond prefill decode scaling open weight multimodal llms with tepd disaggregation"
       },
       "published_at": "2026-12-23 20:11:04 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "86ab1ca385ffc429be44bd466977d496e33882f4e8de47994894af834cb7905e",
+        "en": "4e31993b3ff5ae2a5b5a59fc4b66b94bffac7eaebb9f3fc721bfb3a5111742b2"
+      },
+      "titles": {
+        "fa": "تولید اسپری پروبیوتیکی برای ترمیم زخم و سوختگی به دست فناوران ایرانی",
+        "en": "production of probiotic spray for healing wounds and burns by iranian technologists"
+      },
+      "published_at": "2027-01-01 05:05:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "e93478b168dada173b7163c6bb712fe4b6c65eecb157a281f7539809da915a66",
+        "en": "68abb88aefdf35a2e86f2ff74071810862dcda9d689cdbdfa5b1a1359db96949"
+      },
+      "titles": {
+        "fa": "gpt ada به 6 3 astra در microsoft foundry intelligence frontier برای سخت ترین مشکلات جهان از اعتماد مشتریان ابری می پیوندد",
+        "en": "gpt ada joins 6 3 astra in microsoft foundry frontier intelligence for the world s hardest problems from the cloud customers trust"
+      },
+      "published_at": "2026-12-21 14:00:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "c105b029260e71315cef17a9ecfa0af24cdc454669c11335b2ec9537c5fd70b8",
+        "en": "13c371fd565200fa592b821a86c6249641a0f35b2913cfe5e01989bc39b043a5"
+      },
+      "titles": {
+        "fa": "هوش مصنوعی ریاضیاتی را ارائه می کند که حتی کارشناسان آن را عجیب می دانند",
+        "en": "ai is coming up with math that even experts find strange"
+      },
+      "published_at": "2026-12-31 19:27:58 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "9d4e6bab7099adcece77ebb2de0ad6a89919037c33bae28c3f87490d1a019717",
+        "en": "6506143902208c91dc38e8a1e5d1b52839e3f1714a32d97845969ed8573783b5"
+      },
+      "titles": {
+        "fa": "بزرگترین بازی قدرت 2026",
+        "en": "2026 s biggest power play"
+      },
+      "published_at": "2026-12-31 22:50:12 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "e8e239f20c9b93ac73424a95bec95feb0e1b7ad8f777a6c1c658f8ba45e0126d",
+        "en": "a6dda7ef5fb2f4d08ac403700b568e21739e0a5d5a3686f4c46b02a369dfd4c2"
+      },
+      "titles": {
+        "fa": "دولت قبل از سال 2027 یک سهام استارت آپ دیگر را محدود می کند",
+        "en": "the government squeezes in one more startup stake before 2027"
+      },
+      "published_at": "2027-01-01 00:27:13 UTC"
     }
   ]
 }
