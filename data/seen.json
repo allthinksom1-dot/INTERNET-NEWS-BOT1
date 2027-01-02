@@ -368,7 +368,8 @@
       "40c4170e2d9694932ab7e40312055442602a2eca6d824cee2b963ad6ebdd655c",
       "b006df9c2098e65ba79e84d659dfdd56be110e72f8fef2ce4bcbfe1ba8439164",
       "905e6b54837827db5efaf95879584dcd96954ec0a74b8d889e21df26da5a9c85",
-      "2f987a37c3837c1c253e0e370f49c89ccca4a4e571dbc6fb6651bbdf6d054e71"
+      "2f987a37c3837c1c253e0e370f49c89ccca4a4e571dbc6fb6651bbdf6d054e71",
+      "91690b1cd60eff623f03432c557eba8c90e219de36a97fceaba58c1d0645daf2"
     ],
     "https://peivast.com/feed": [
       "c565b0d495931f034bd1162a36b0ae3f370595f10c1e98624527a1513a091f50",
@@ -403,7 +404,15 @@
       "52a9bcca01a053cc36df692bb573017fd9e0cc9d6b19a816c83bfc11c867ceca",
       "31ac7d03e6466011dec5d1503ab183486d984d212f19cb1d7a39c39eb4b1a713",
       "8b6dd4ac56aab28705f71e1598bececa8dce316ef852262c2b44bd2c90ba95a9",
-      "b1b3db97e7187a6c4bef48f572c98be06c3700520191d9427531b1eac65ebccf"
+      "b1b3db97e7187a6c4bef48f572c98be06c3700520191d9427531b1eac65ebccf",
+      "2a542bab4328ad1ad75d5f07a286d495a969d32d129fe9eccab04266df516eb9",
+      "84dc3225fe1d01f7954e8668449dea299836163323e5568f83d5f63e3986f762",
+      "62e0df68c3ac68255c05beb915cda473ee62ddab5d8b29bed00a3b921d9866ef",
+      "068ca418617137f59ad077b42fc3d88ac0c5552c95a5ccd3988be40657c417c2",
+      "0f47e7189dc6a29d989ef21b1bae4eee47b9c4232474c653bb7001a59b7c5e4a",
+      "90bd74e0a6ecef0895d37ecac2ed7c4b831cdd6f3b7b638dafa1558aa16f366a",
+      "93c0428241988d4f145e211a68624980a055b8206e215bb83c3680131a6f8938",
+      "258a6596ba9cf586de2a90325c6765bc6a6c52963f7765982da1425dfff6e903"
     ],
     "https://www.isna.ir/rss": [
       "599a810b01ab219e507a926bff00534912c4c5e8c79ba2f7ec9efd6dd52fc941",
@@ -449,7 +458,9 @@
       "ab9b87b3a2524cdf1466e380f4bdf27ad1e664aeb6e844710f5e8a9b08f61979",
       "3bcbf0b5d55b99f054d9d68fe744994cc3e57494f3f6ec768453272bd3e5f9f2",
       "011ef1576161fb5ecc64f764c7489ebe7627273bf2bb2021c0d285a217b5f012",
-      "f9efa42161f5cf864d6e02991fa270b8705c72fecc211a06939385df7cdf4077"
+      "f9efa42161f5cf864d6e02991fa270b8705c72fecc211a06939385df7cdf4077",
+      "cc499578e57e80ebcf085c7dbc254e9ee611a217745d3a4a146da8202736c8da",
+      "b8736b2753d4c1c12ced6d67d29a64f1f79f575191c22a8af141f02c1b3c452d"
     ],
     "https://www.irna.ir/rss": [
       "26b7b2bd634b9a1a61da9c75c1117d14bed1f2c70d9af5e23d9f7ccdfd1b3c8f",
@@ -521,7 +532,22 @@
       "45752486d9212eba584c89b1efcaac4cb6f23c37c6f017a7cf32273e2fbc8478",
       "f14a279bbb60296bb2bf7d4a4b706475592c6408e35be9d59050afe0c80a6c2e",
       "c0618782a776badc0a644363e4d5b1934f344206d39a339489cf9b9b7a588d89",
-      "f5aab990e0f3a58ba1d41a8aacd8c0aaf36c6ecca22ab385aa4ee3fc002492b7"
+      "f5aab990e0f3a58ba1d41a8aacd8c0aaf36c6ecca22ab385aa4ee3fc002492b7",
+      "b8ecccf156da4fc3a2deb28e39617a03b09dbb5c8619853f8f714a8b932d33d4",
+      "753a980b2e7aee0f0d47eca66874491bbea45b7c5766508e6766b208d749acea",
+      "a64ff3dc18b6d6f0b084f19be782daf1c1f8fdcf74bab07f1031f15b0373003c",
+      "a320661a80de312b39fe4b9a89b5af4b3e5fef319653225dbd6c9ee3e2177076",
+      "e03bca4e18273d0346055796cbfc91344e56d9d718cd8f45d85f7ea3a9eb6af7",
+      "ae3246c6353ff8f3f31d7f51a185cad765e7b7dceef9248ece550d2f15f4a7a1",
+      "8d3e674dc23191a142462df84894b765e2be95f8083bb94b55d44fa1a9a19e7d",
+      "31a5cd9d32c2df8c1d819b06b87e6a0b0736e019172f89d7c31cf0979a00236c",
+      "b0961cc70a7074d471f2dba363317228316d7389c207f2fe12c0327adb1b045c",
+      "4497b231094452aec14ff75320360bc56447700157129fe3567bb5fb9ed680a1",
+      "57458ef6bf30ca67dc08f9670afba79b9046c2c4607d5b19cbdfea5518000e79",
+      "ba17c37245dc7ecdd1df3184efe825ba8ec5b6443be41ee81aa6844953b82aab",
+      "9be257275992dac76ed81a66ad510718dd0ba01dae17425a042598846fb01a8e",
+      "e3491fa4aeb1440fdefb47bbc5787f9fe414142c5f9cc4a5d7bcb7d32c87163a",
+      "89233375909f3ccd24704e3cf02732c23de9d71e2b580f6b10e54ce1372ce600"
     ],
     "https://feeds.bbci.co.uk/news/technology/rss.xml": [
       "3614458c64208efc6c6c26dd50631c649e6c0e961be4717eb3ad99dfa6497ac9",
@@ -2063,6 +2089,72 @@
         "en": "the new coating increases the transmission capacity of the power cables by keeping them cool"
       },
       "published_at": "2027-01-01 10:10:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "cadb211421f48da8157aa3aba52bbd49369c64335e6af3bfafa977fabc5f411f",
+        "en": "8918307e5c71107ea76679a97be201078dce0b35887b63c598da3b4ef6f81c56"
+      },
+      "titles": {
+        "fa": "وزیر از ارتقای کیفیت اینترنت می گوید کاربران حتی به وی پی ان هم دسترسی ندارند",
+        "en": "the minister says about improving the quality of the internet users do not even have access to vpn"
+      },
+      "published_at": "2027-01-01 19:01:44 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "7e6d209d26869b648c5352c0b9ef09137df2348a62bc94a22b64462f74d5c99a",
+        "en": "96807972373e84e20700c1489898e543b288b435b17630607bfcc13a88e2c5d7"
+      },
+      "titles": {
+        "fa": "نت بلاکس از اختلال اینترنت در ایران خبر داد",
+        "en": "netblocks announced the internet disruption in iran"
+      },
+      "published_at": "2027-01-01 23:43:47 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "108d3e3fb6a2d72925a0e8d8e19e0836483c916e126f7351cee8ae8797492363",
+        "en": "de8b33958e54cbc70d94db77f4608068573d62f04ca29c3983eed243940897bd"
+      },
+      "titles": {
+        "fa": "فعلا اینترنت برقرار است",
+        "en": "internet is currently available"
+      },
+      "published_at": "2027-01-01 22:59:49 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "f76649d7713276f90cafbdd9cff52f78ea904dec61660ad29270eb6492ef1a77",
+        "en": "9e42396f8754d1618a20030c73f507a5efe04da3f625c0f6f26e09bc054fe1a2"
+      },
+      "titles": {
+        "fa": "وزارت آموزش وپرورش فعالیت آموزشی تمامی مدارس سراسر کشور در روز شنبه به صورت مجازی است",
+        "en": "ministry of education the educational activity of all schools across the country is virtual on saturday"
+      },
+      "published_at": "2027-01-01 23:33:03 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "a8c26c0e6528d0c7ede845231b17508a33698c53e47f52c746ef3b087f5e6960",
+        "en": "194dec689e58f25e6da8f9a3a90319d2953ef8d6aac4ce4866af9c12f9a6089d"
+      },
+      "titles": {
+        "fa": "نشانه هایی از رفع اختلال ترافیک udp اینترنت",
+        "en": "signs of internet udp traffic jamming"
+      },
+      "published_at": "2027-01-01 21:42:48 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "df8263a30d2c17904a4af45e6c2ba86ea5999eba9932b1618296a8b65c76dc7e",
+        "en": "61a71020b51755d0af67cd34d44e50fb2f9cdd0c4323c1aaf4d4b306f4b148d9"
+      },
+      "titles": {
+        "fa": "تازه ترین اخبار فناوری را در کانال رسمی سیتنا در پیام رسان بله دنبال کنید",
+        "en": "follow the latest technology news on sitna s official channel on yes messenger"
+      },
+      "published_at": "2027-01-01 23:56:58 UTC"
     }
   ]
 }
