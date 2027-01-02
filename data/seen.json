@@ -37,7 +37,9 @@
       "4abb45c236d59dafddf82bcaa532bcc14d955df47d96697babc4ccc451302ae7",
       "97f042fc380e5ddea73c3d54ca23db4d8020c0b45938385bf915a55d9138c829",
       "e34fa4026ea7bd37220e0fa42500da87cfad386b68d03f0bb4e7fec8c88015a4",
-      "7c0363b3c0f5af14d52e2bf46a1b83437df452e84ee659b32f272ccfc88db2c1"
+      "7c0363b3c0f5af14d52e2bf46a1b83437df452e84ee659b32f272ccfc88db2c1",
+      "ff0b24bb614303fd71ee575c82f231c8707908324e273e7e2235ce49b692863e",
+      "dc987f66c75e7c445c757e2684d707aa6d60d0bb3159e282afc504ad8d884298"
     ],
     "https://www.radiofarda.com/api/zrqiteuuir?format=xml": [],
     "https://www.zoomit.ir/feed/": [
@@ -369,7 +371,10 @@
       "b006df9c2098e65ba79e84d659dfdd56be110e72f8fef2ce4bcbfe1ba8439164",
       "905e6b54837827db5efaf95879584dcd96954ec0a74b8d889e21df26da5a9c85",
       "2f987a37c3837c1c253e0e370f49c89ccca4a4e571dbc6fb6651bbdf6d054e71",
-      "91690b1cd60eff623f03432c557eba8c90e219de36a97fceaba58c1d0645daf2"
+      "91690b1cd60eff623f03432c557eba8c90e219de36a97fceaba58c1d0645daf2",
+      "e3741fbb32507dfc26b3b42b9110a1e0a338052cada03394b632360f0f8e75f4",
+      "52e285894899b97058f2b02dc77090ec741cfce70788a82551af53d475bf1c6a",
+      "64547980230f87d2783e4a7643a94359f71e53a42ea2f0bd98bfe9c9205b9ccf"
     ],
     "https://peivast.com/feed": [
       "c565b0d495931f034bd1162a36b0ae3f370595f10c1e98624527a1513a091f50",
@@ -412,7 +417,8 @@
       "0f47e7189dc6a29d989ef21b1bae4eee47b9c4232474c653bb7001a59b7c5e4a",
       "90bd74e0a6ecef0895d37ecac2ed7c4b831cdd6f3b7b638dafa1558aa16f366a",
       "93c0428241988d4f145e211a68624980a055b8206e215bb83c3680131a6f8938",
-      "258a6596ba9cf586de2a90325c6765bc6a6c52963f7765982da1425dfff6e903"
+      "258a6596ba9cf586de2a90325c6765bc6a6c52963f7765982da1425dfff6e903",
+      "94220a5eba7ebde2a7d0ed7236fa8f02c8c203a6461dadcd56f29d2490d36416"
     ],
     "https://www.isna.ir/rss": [
       "599a810b01ab219e507a926bff00534912c4c5e8c79ba2f7ec9efd6dd52fc941",
@@ -460,7 +466,17 @@
       "011ef1576161fb5ecc64f764c7489ebe7627273bf2bb2021c0d285a217b5f012",
       "f9efa42161f5cf864d6e02991fa270b8705c72fecc211a06939385df7cdf4077",
       "cc499578e57e80ebcf085c7dbc254e9ee611a217745d3a4a146da8202736c8da",
-      "b8736b2753d4c1c12ced6d67d29a64f1f79f575191c22a8af141f02c1b3c452d"
+      "b8736b2753d4c1c12ced6d67d29a64f1f79f575191c22a8af141f02c1b3c452d",
+      "66c5f8a8829291218928efb48cbad66ab4cb663f1ec1a011c3a889eb146e8ca3",
+      "77a9301a70bf639e81858d6be0a8b7d01cefc3c452af2c0a0e694e528798f5fd",
+      "d3d744a5d5443277eb78efdc03ecd274f58a17cf974bf477e413b5ff10c005d2",
+      "ba563e542075ff6d5c34bc15e3263537148466df674588f7f4d99c16446ec53a",
+      "fc58db71594f71c5485358b8c72e58e52aeed57cfabaa225e369ed4b0ff231b9",
+      "b0369e8483d30937d3c272bb9cfa028be9231d628df11396f9bfcdbf2c5a3ea5",
+      "9f71e8618dccf5c685da573cb938b96a60e12a03c192df9da16e2144e34cdc20",
+      "c2ec8a095ba4f1eff2d8589442fee8e650e6b6542b4e072c5684c769d7837f8b",
+      "5856cb6f340563514eea0e59414886cf8beea5ac553d979141fcc6e7f3632fd3",
+      "cb7fe1fae6854e1a42d4403fc26b1beeae924bbbb1c9ccde3a29585fd00ca961"
     ],
     "https://www.irna.ir/rss": [
       "26b7b2bd634b9a1a61da9c75c1117d14bed1f2c70d9af5e23d9f7ccdfd1b3c8f",
@@ -547,7 +563,19 @@
       "ba17c37245dc7ecdd1df3184efe825ba8ec5b6443be41ee81aa6844953b82aab",
       "9be257275992dac76ed81a66ad510718dd0ba01dae17425a042598846fb01a8e",
       "e3491fa4aeb1440fdefb47bbc5787f9fe414142c5f9cc4a5d7bcb7d32c87163a",
-      "89233375909f3ccd24704e3cf02732c23de9d71e2b580f6b10e54ce1372ce600"
+      "89233375909f3ccd24704e3cf02732c23de9d71e2b580f6b10e54ce1372ce600",
+      "da6a305f2a9656bd520c0e3d6f0b829d6e923dcfa193cc29c7427f2e9312a2ee",
+      "e18469779dddbd3e875fe6ae6ed320e1332eaa5128e34787dfbec27f6d3bbb3b",
+      "9df646b7fe04ebb74ebba2df20a127acfdfd4589db902078fb00f433450089e1",
+      "85febb74533e3535e9b88009455e04d10dc41bfba34b843c3d8f8c8a3cbfe4b2",
+      "4404cf03cf125ae176ed889f0d543beaf3621c91758e512265c4635b25a521a9",
+      "534509c0da5fbb1cbd3b90962bab640959fc3d5246e631537466b429aa250d40",
+      "a9a625ba5937fb74bb90a58da100cf5c79a704475513807b5e46270bd761e1eb",
+      "9abb352f3cb8be8d052c2a8f90280c78f0ecdfae4cd3417ea4e3db28ddbf62f3",
+      "41094c7afc2d7f28fe477ef689e67d54fddc7bc0a41b1ecdbc94c22c2b208135",
+      "10b585a49f9adc45093b1387a0d012a52c92df008e9800fb61030554ded23bc1",
+      "32be3cdea8b45208193cb3f64703d7cb2ed07450430fc1a58d1b09f60bca3126",
+      "1f60b4a7529a0cb0827a4a1d714733fcafc312f46cceb714f830f520e7488a71"
     ],
     "https://feeds.bbci.co.uk/news/technology/rss.xml": [
       "3614458c64208efc6c6c26dd50631c649e6c0e961be4717eb3ad99dfa6497ac9",
@@ -2155,6 +2183,116 @@
         "en": "follow the latest technology news on sitna s official channel on yes messenger"
       },
       "published_at": "2027-01-01 23:56:58 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "8f529ef6e7316c0a3fff77623ea218fb13a176fd849a155a3ee14f359b8a3ee1",
+        "en": "e67e25e2d26879e7b8f9d0c71b4c799840566b3703a60cb078cd084ee6348cd3"
+      },
+      "titles": {
+        "fa": "راهنمای سایت های کاربردی ایرانی در زمان قطع اینترنت",
+        "en": "a guide to useful iranian sites during internet outages"
+      },
+      "published_at": "2027-01-02 06:00:00 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "6223735d71801556a04f7514085a594f426e54895e19877683ec137715a7945a",
+        "en": "e2c1c18f4a5867d19f83569299c4c5f19609172b8a18c0f720323c8ea6734e65"
+      },
+      "titles": {
+        "fa": "سعید جلیلی که در حملات آمریکا و اسرائیل به ایران کشته شد که بود",
+        "en": "who was saeed jalili who was killed in the american and israeli attacks on iran"
+      },
+      "published_at": "2027-01-02 03:02:42 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "29159634737146bdca78881026277187a0417853b60684dc15b2b9be22a22779",
+        "en": "32dd8fc9d1a8f96e065250b6bee96bcdeb82897000f0a38a8fe277647354666a"
+      },
+      "titles": {
+        "fa": "فعالیت بازار سرمایه همانند روزهای عادی است شاخص کل ریخت",
+        "en": "capital market activity is the same as normal days the total flow index"
+      },
+      "published_at": "2027-01-02 05:47:07 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "1a682e9d63217ed11f4e03444f532c25d5dd13ddd357f2fe5125517b73871173",
+        "en": "9b865cb3f254d9e54921e6f4f03aac9a535ec0dd9bcd0f28f6ee6ba2a3620198"
+      },
+      "titles": {
+        "fa": "اعلام وضعیت آماده باش قرمز سایبری",
+        "en": "announcing cyber red alert status"
+      },
+      "published_at": "2027-01-02 06:37:42 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "a01fd63b1287adb5a1be50ddd9431fc305f183ea660ee83d4f1f455ada33c98a",
+        "en": "a2a57fb2544b91b2d08bd0187dbd1002736cb243e61cc88da54399ff1d6c1347"
+      },
+      "titles": {
+        "fa": "سازمان همکاری اسلامی حملات مشترک آمریکا و رژیم صهیونیستی علیه ایران را محکوم کرد",
+        "en": "the organization of islamic cooperation condemned the joint attacks of the united states and the zionist regime against iran"
+      },
+      "published_at": "2027-01-02 06:18:53 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "0eaf584f07d9fc16d1ebcbcbb612c773cdfd17ff955d712b3d5ee8092220f715",
+        "en": "5ffd281e0049e76d56f4ee2120e4d83514ee16b9a75f1ac87117c221f09f7dcd"
+      },
+      "titles": {
+        "fa": "مالزی تجاوز مجدد آمریکا و رژیم صهیونیستی به خاک ایران را محکوم کرد",
+        "en": "malaysia condemned the repeated aggression of america and the zionist regime on iranian territory"
+      },
+      "published_at": "2027-01-02 06:21:51 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "5ae0e152d858127df7b2443b03791e9e4e5f109b812104af698d1928eeeae8c1",
+        "en": "039aa3b9c8c20a5baa00bdd5eee4106e30a01201aa644acf68973ce1330ab2f8"
+      },
+      "titles": {
+        "fa": "استقلال و امنیت کشور در گرو ایستادگی و جهاد در برابر دشمنان است",
+        "en": "the independence and security of the country depends on resistance and jihad against the enemies"
+      },
+      "published_at": "2027-01-02 06:23:27 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "4b145d06ffbe7725e4fdbdca77a8430223b24078602e5759aeda9f52a403bc5c",
+        "en": "448d6bd885110e436e307f9b7f2b4e2eba4f99f03b184c0a171461f1ac13ee10"
+      },
+      "titles": {
+        "fa": "وزیر خارجه ایتالیا خواستار خویشتن داری همه طرف ها در منطقه شد",
+        "en": "the italian foreign minister called for restraint from all parties in the region"
+      },
+      "published_at": "2027-01-02 06:24:20 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "6b81a2bd934ddc1b892229cc64b62e41e02ed047c4d458654235cb0b135d69fa",
+        "en": "80d68d9aeaca85638899720b0964f61696f8762b810dfcaed693e3d82e2e15c0"
+      },
+      "titles": {
+        "fa": "پزشکیان پاسخ ایران به متجاوزان کوبنده و اراده مردم ما شکست ناپذیر است",
+        "en": "doctors iran s response to the aggressors is crushing and the will of our people is invincible"
+      },
+      "published_at": "2027-01-02 06:30:11 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "ab531620cc9edaf70e7d21a0cec22245e613ab798d14cf4e460165106164686a",
+        "en": "17f0c1f63b2cef831545f8d40ef482eecc78bd3ca485389a72349480bd77490f"
+      },
+      "titles": {
+        "fa": "فیلم بارش باران و طغیان رودخانه ها در خاش",
+        "en": "movie rainfall and flooding of rivers in khash"
+      },
+      "published_at": "2027-01-02 06:32:48 UTC"
     }
   ]
 }
