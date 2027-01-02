@@ -39,7 +39,8 @@
       "e34fa4026ea7bd37220e0fa42500da87cfad386b68d03f0bb4e7fec8c88015a4",
       "7c0363b3c0f5af14d52e2bf46a1b83437df452e84ee659b32f272ccfc88db2c1",
       "ff0b24bb614303fd71ee575c82f231c8707908324e273e7e2235ce49b692863e",
-      "dc987f66c75e7c445c757e2684d707aa6d60d0bb3159e282afc504ad8d884298"
+      "dc987f66c75e7c445c757e2684d707aa6d60d0bb3159e282afc504ad8d884298",
+      "f9f0aad390b62f43de7301bd909471102ad525abbf1719fb3f92d802c086d605"
     ],
     "https://www.radiofarda.com/api/zrqiteuuir?format=xml": [],
     "https://www.zoomit.ir/feed/": [
@@ -418,7 +419,10 @@
       "90bd74e0a6ecef0895d37ecac2ed7c4b831cdd6f3b7b638dafa1558aa16f366a",
       "93c0428241988d4f145e211a68624980a055b8206e215bb83c3680131a6f8938",
       "258a6596ba9cf586de2a90325c6765bc6a6c52963f7765982da1425dfff6e903",
-      "94220a5eba7ebde2a7d0ed7236fa8f02c8c203a6461dadcd56f29d2490d36416"
+      "94220a5eba7ebde2a7d0ed7236fa8f02c8c203a6461dadcd56f29d2490d36416",
+      "b5ee99ca4c0acf722384406a621282d66b8ef6bfabdf2aa2ce46a6f3f3599eca",
+      "bf8224831165d75f2a345b7c2cdfa964e456c6ccc5a8a052f6597a252757a7b4",
+      "7aa39778c3ea26b0a797ac8db17d338a00c9f315d8ea81f7c770d5f9480e581a"
     ],
     "https://www.isna.ir/rss": [
       "599a810b01ab219e507a926bff00534912c4c5e8c79ba2f7ec9efd6dd52fc941",
@@ -476,7 +480,16 @@
       "9f71e8618dccf5c685da573cb938b96a60e12a03c192df9da16e2144e34cdc20",
       "c2ec8a095ba4f1eff2d8589442fee8e650e6b6542b4e072c5684c769d7837f8b",
       "5856cb6f340563514eea0e59414886cf8beea5ac553d979141fcc6e7f3632fd3",
-      "cb7fe1fae6854e1a42d4403fc26b1beeae924bbbb1c9ccde3a29585fd00ca961"
+      "cb7fe1fae6854e1a42d4403fc26b1beeae924bbbb1c9ccde3a29585fd00ca961",
+      "bafad8b121e9356febb8163bff8593ac293ee6813ddf8a06f2e271ccbe12f0b7",
+      "deb2fd50ce38c73929b0ab93a849a73d1a810492261f86346ec0a813372282ec",
+      "ef2dad3dfcdd41c934659a5c0887298936227efbec88b96cec4bf97e44fd2377",
+      "b22ebf2499277b1552434446177b4c3f3ab73be9c478f758c998e89df06389e7",
+      "ad681eefd7c5e142b47eecf1a9d9526ecd836e6e4611bf0005190547bcbe980b",
+      "4bead40a8901ee8bf81e08d1795608f66a77973862dc7363f0ef8ff161e0d79a",
+      "f145c4a7dba439ded0396958d8aa9b3370cca76a47f525e2bf695088cf0b5f7e",
+      "31a5587279785640af54d35cc4d2f820f2169d2d8cd2e51212eaf3260cd6a990",
+      "b0d3a14b39139d6654c1aa0f5e2cfaaf26b510a5ea577c5b9979a70c79a7b21c"
     ],
     "https://www.irna.ir/rss": [
       "26b7b2bd634b9a1a61da9c75c1117d14bed1f2c70d9af5e23d9f7ccdfd1b3c8f",
@@ -575,7 +588,19 @@
       "41094c7afc2d7f28fe477ef689e67d54fddc7bc0a41b1ecdbc94c22c2b208135",
       "10b585a49f9adc45093b1387a0d012a52c92df008e9800fb61030554ded23bc1",
       "32be3cdea8b45208193cb3f64703d7cb2ed07450430fc1a58d1b09f60bca3126",
-      "1f60b4a7529a0cb0827a4a1d714733fcafc312f46cceb714f830f520e7488a71"
+      "1f60b4a7529a0cb0827a4a1d714733fcafc312f46cceb714f830f520e7488a71",
+      "ca21b289196bcce36451e543d16407c3f0599c2be91c9196766e645940f19ad9",
+      "805a818bf6e7b221d62dabe0de2ffff888503b7d04d927ff322b39ed823a6c17",
+      "002121409cf8e5c86037aa5baf56dce9d687b9f0be25452e866b413c4c0aacba",
+      "77ba2d07061d337c4d723e3c30efba389a430b76b4e60db46e667b8fc1445d2e",
+      "d532f55f9f319e7ca3c009529216b84f366eb0f3184a87ace0a8bd91fdd1fde3",
+      "28a36de688c9dbdb7769b893a7e0685d838ce05b65737115a1baff8005dc8c3f",
+      "6c75a16cadefc6f3e0c0dad33fb5da54342374c77680e9fb4f99388e9e662fb8",
+      "c201d12b5d6ea0fb78da8857a316aaa500513d4bcd6e54b2961d5bbdbffe6d2c",
+      "6d4739689855795ea321973d756a7b8c3aea8ad4d3dcbdd946a5ed6c55d92085",
+      "bd152ed34686a9971e1e17b7aff950550d7e3b2b381debccb5852847079c280d",
+      "4f4233909ac9ad58048f8c13e766858ddcb87777f2c235ba4edfbecb55b7f9d9",
+      "1dc09625be51f72c5a65283cf07ddff6ac6ef9e949a412beb834c5041e9c9f7c"
     ],
     "https://feeds.bbci.co.uk/news/technology/rss.xml": [
       "3614458c64208efc6c6c26dd50631c649e6c0e961be4717eb3ad99dfa6497ac9",
@@ -2293,6 +2318,94 @@
         "en": "movie rainfall and flooding of rivers in khash"
       },
       "published_at": "2027-01-02 06:32:48 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "d3b84ba2a29bcea38b3eb05fd26db5c31d5e329c35b02fec261c1bcb7dec09f0",
+        "en": "77d845ffa6bb85576f0b3be2461c9fa4a81b0f91050db6cceca377d645468917"
+      },
+      "titles": {
+        "fa": "اختلال در روبیکا ایتا و شاد هم زمان با اعمال محدودیت در اینترنت بین الملل",
+        "en": "disruption in rubik s ita and shad at the same time as restrictions are imposed on the international internet"
+      },
+      "published_at": "2027-01-02 12:06:40 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "6a372be9be1a37db8167f0e49978c22ec22d2279babc3cbc6f77bb571784eb0c",
+        "en": "7d1c5ccb76c8416618cc4e37ce4cd921e84dda27631e17d0842adbdf2641d470"
+      },
+      "titles": {
+        "fa": "تعهد وزارت ارتباطات به پایداری خدمات در شرایط ویژه آمادگی کامل برای پاسخگویی به نیازهای مردم",
+        "en": "the commitment of the ministry of communications to the stability of services in special conditions fully prepared to respond to people s needs"
+      },
+      "published_at": "2027-01-02 13:27:28 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "e538595d693822d861f9689e5607c7605889443352181702dc06493be36cd05e",
+        "en": "7a7fa8ba777ccf45de83161d6e253e93159fc4c43594e0272675753d2c2a26cc"
+      },
+      "titles": {
+        "fa": "خدمات دستگاه های اجرایی و مراکز خدمات رسان در همدان بدون وقفه ادامه دارد",
+        "en": "the services of executive bodies and service centers in hamedan continue without interruption"
+      },
+      "published_at": "2027-01-02 13:37:31 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "1bd956c4caf30a266fbfd8df9b8c256c350b03b321a76726064a95b81cde266a",
+        "en": "b6be1b2b11add8159e0ba973f62f76e767a91fd3305013a515c470c1847d0e9d"
+      },
+      "titles": {
+        "fa": "بسیج ظرفیت های وزارت ارتباطات برای حفظ پایداری شبکه و خدمت رسانی به مردم",
+        "en": "mobilizing the capacities of the ministry of communications to maintain the stability of the network and serve the people"
+      },
+      "published_at": "2027-01-02 13:41:38 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "2d9b444b7dc09934ca00924945a2edf54fe9545a9f3a06f99569e6f486749f27",
+        "en": "2c0c37bd155938deed4fcd453923cef39df9e5a71de6b581810b8d5833c500aa"
+      },
+      "titles": {
+        "fa": "وزارت دفاع مجموعه دفاعی کشور بر پایه دانش و فناوری بومی شکل گرفته است",
+        "en": "ministry of defense the country s defense system is based on indigenous knowledge and technology"
+      },
+      "published_at": "2027-01-02 13:44:34 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "2dca741d9b8936784b0c1fea42e53d057deaee85fa1a4864a92fb991d3a6c118",
+        "en": "6e3c45d78f0be6c3066238925fd863af6d63fcf9318365a42fe23b03abba71f2"
+      },
+      "titles": {
+        "fa": "پیام معاون فدراسیون بین المللی صلیب سرخ به کولیوند و تاکید بر پشتیبانی از هلال احمر ایران",
+        "en": "the message of the vice president of the international federation of red cross to kolivand and emphasizing the support of the iranian red crescent"
+      },
+      "published_at": "2027-01-02 13:48:46 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "a60f52bd6be611c77c17297f242111c52d7aaa10c9b904fec7761cca496e1552",
+        "en": "962d0ea60d406be5c130c0c6663ce0603924efa533c869e736abc3c028e2456b"
+      },
+      "titles": {
+        "fa": "وزیر خارجه ایران خواستار رویکرد مسئولانه کشورهای منطقه در برابر تجاوز آمریکا و اسرائیل شد",
+        "en": "iran s foreign minister called for a responsible approach of the countries in the region against the aggression of america and israel"
+      },
+      "published_at": "2027-01-02 13:53:13 UTC"
+    },
+    {
+      "fingerprints": {
+        "fa": "bf88facf5f419cb7a392d52f93c4560a31c4848fdfacff09e228c8864210d725",
+        "en": "9b742cd10d43609102e1573de312bf909df965f9d696da1fe8b26bf95e49d2c3"
+      },
+      "titles": {
+        "fa": "اختلال در اپلیکیشن های بانکی با تغییر تنظیمات dns توصیه به کاربران برای بازنشانی اتصال اینترنت",
+        "en": "disruption of banking applications by changing dns settings advise users to reset internet connection"
+      },
+      "published_at": "2027-01-02 13:35:15 UTC"
     }
   ]
 }
